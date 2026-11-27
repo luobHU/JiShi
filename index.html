@@ -222,13 +222,29 @@ td.op-cell button:last-child{margin-right:0;}
 .radio-chip{display:flex;align-items:center;gap:7px;padding:11px 16px;border-radius:11px;border:1px solid var(--card-border);cursor:pointer;font-size:14px;font-weight:600;}
 .radio-chip input{accent-color:var(--accent);width:18px;height:18px;}
 
-/* ============ 全屏时钟 ============ */
+/* ============ 全屏时钟（原样大时钟，非翻页） ============ */
 #fullClockOverlay{
   position:fixed;inset:0;z-index:999;display:none;flex-direction:column;
   align-items:center;justify-content:center;
   background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
 }
 #fullClockOverlay.active{display:flex;}
+
+/* ============ 番茄钟全屏计时 ============ */
+#pomoFullOverlay{
+  position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;padding:24px;
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
+}
+#pomoFullOverlay.active{display:flex;}
+#pfDisplay{
+  font-size:clamp(70px,22vw,280px);font-weight:800;line-height:1;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#pfMode{font-size:clamp(14px,2.2vh,20px);color:var(--muted);font-weight:700;letter-spacing:.08em;}
+#pfBar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;}
 
 /* ============ 模考时钟 ============ */
 #mockClockOverlay{
@@ -242,10 +258,17 @@ td.op-cell button:last-child{margin-right:0;}
   font-variant-numeric:tabular-nums;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:font-size .3s ease;
 }
 .mc-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:18px;}
 .mc-bar label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600;}
 .mc-bar input[type=time]{width:140px;text-align:center;}
+/* 纯时间全屏模式 */
+#mcPureExit{display:none;position:absolute;bottom:6vh;}
+#mockClockOverlay.pure #mcDisplay{font-size:clamp(80px,24vw,300px);}
+#mockClockOverlay.pure #mcStatus,
+#mockClockOverlay.pure .mc-bar{display:none;}
+#mockClockOverlay.pure #mcPureExit{display:inline-block;}
 
 /* ============ Toast / 闪烁 ============ */
 #toast{position:fixed;left:50%;bottom:42px;transform:translate(-50%,26px);background:rgba(20,32,50,.92);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:2000;white-space:nowrap;}
@@ -330,6 +353,7 @@ td.op-cell button:last-child{margin-right:0;}
         <button id="btnStartPause" class="primary big">开始</button>
         <button id="btnReset" class="ghost">重置</button>
         <button id="btnFinish" class="ghost">结束并记录</button>
+        <button id="btnPomoFull" class="ghost">⛶ 全屏计时</button>
       </div>
       <div style="height:6px;border-radius:99px;background:rgba(130,150,190,.18);margin-top:22px;overflow:hidden;"><div id="progressBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
     </div>
@@ -448,6 +472,16 @@ td.op-cell button:last-child{margin-right:0;}
   <button id="fcClose" class="ghost" style="position:absolute;bottom:6vh;">退出全屏时钟</button>
 </div>
 
+<!-- ===== 番茄钟全屏计时 ===== -->
+<div id="pomoFullOverlay">
+  <div id="pfDisplay">25:00</div>
+  <div id="pfMode">倒计时</div>
+  <div id="pfBar">
+    <button id="pfToggle" class="primary big">开始</button>
+    <button id="pfExit" class="ghost" style="position:absolute;bottom:6vh;">退出全屏</button>
+  </div>
+</div>
+
 <!-- ===== 模考时钟 ===== -->
 <div id="mockClockOverlay">
   <div id="mcDisplay">09:00:00</div>
@@ -456,8 +490,10 @@ td.op-cell button:last-child{margin-right:0;}
     <label>起始时间 <input type="time" id="mcStartTime" value="09:00"></label>
     <button id="mcStartBtn" class="primary">开始</button>
     <button id="mcResetBtn" class="ghost">重置</button>
+    <button id="mcFullBtn" class="ghost">⛶ 全屏</button>
     <button id="mcCloseBtn" class="ghost">退出</button>
   </div>
+  <button id="mcPureExit" class="ghost">退出全屏</button>
 </div>
 
 <div id="modalRoot"></div>
@@ -608,13 +644,6 @@ function toggleFullClock() {
   }
 }
 
-document.addEventListener('fullscreenchange', () => {
-  if (!document.fullscreenElement) {
-    $('#fullClockOverlay').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-});
-
 /* =====================================================================
    3. 模考时钟
    ===================================================================== */
@@ -662,6 +691,7 @@ function openMockClock() {
 }
 function closeMockClock() {
   $('#mockClockOverlay').classList.remove('active');
+  $('#mockClockOverlay').classList.remove('pure');
 }
 
 /* =====================================================================
@@ -691,6 +721,7 @@ function tickTimer() {
   disp.textContent = fmtMS(ms);
   if (timer.mode === 'countdown') $('#progressBar').style.width = Math.min(1, elapsed() / timer.totalMs) * 100 + '%';
   else $('#progressBar').style.width = '100%';
+  updatePomoFull();
   if (timer.running && timer.mode === 'countdown' && elapsed() >= timer.totalMs) onCountdownEnd();
 }
 function onCountdownEnd() {
@@ -712,6 +743,44 @@ function applyMinutes() {
   timer.totalMs = Math.round(v * 60000); timer.running = false; timer.runStart = null; timer.elapsedBase = 0;
   saveTimer(); updateStartBtn(); tickTimer(); toast('时长已设为 ' + fmtMS(timer.totalMs));
 }
+
+/* --- 番茄钟全屏计时 --- */
+function updatePomoFull() {
+  const d = $('#pfDisplay'); if (!d) return;
+  const ms = timer.mode === 'countdown' ? Math.max(0, timer.totalMs - elapsed()) : elapsed();
+  d.textContent = fmtMS(ms);
+  const modeEl = $('#pfMode');
+  if (modeEl) modeEl.textContent = timer.mode === 'countdown' ? '倒计时' : '正计时';
+  const t = $('#pfToggle');
+  if (t) t.textContent = timer.running ? '暂停' : '开始';
+}
+function openPomoFull() {
+  const overlay = $('#pomoFullOverlay');
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  updatePomoFull();
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+}
+function closePomoFull() {
+  $('#pomoFullOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+/* 全屏状态变化统一处理 */
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) return;
+  if ($('#fullClockOverlay').classList.contains('active')) {
+    $('#fullClockOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  if ($('#pomoFullOverlay').classList.contains('active')) {
+    $('#pomoFullOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  $('#mockClockOverlay').classList.remove('pure');
+});
 
 /* =====================================================================
    5. 弹窗 & 基础记录表
@@ -1237,6 +1306,11 @@ function bindEvents() {
   $('#btnFullClock').addEventListener('click', toggleFullClock);
   $('#fcClose').addEventListener('click', toggleFullClock);
 
+  /* 番茄钟全屏计时 */
+  $('#btnPomoFull').addEventListener('click', openPomoFull);
+  $('#pfExit').addEventListener('click', closePomoFull);
+  $('#pfToggle').addEventListener('click', () => { toggleTimer(); updatePomoFull(); });
+
   /* 模考时钟 */
   $('#btnMockClock').addEventListener('click', openMockClock);
   $('#mcCloseBtn').addEventListener('click', closeMockClock);
@@ -1264,6 +1338,16 @@ function bindEvents() {
     mockClock.startSeconds = h * 3600 + mm * 60;
     mockClock.running = false; mockClock.runStart = null; mockClock.elapsedBase = 0;
     saveMockClock(); renderMockClock();
+  });
+  /* 模考纯时间全屏 */
+  $('#mcFullBtn').addEventListener('click', () => {
+    $('#mockClockOverlay').classList.add('pure');
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  });
+  $('#mcPureExit').addEventListener('click', () => {
+    $('#mockClockOverlay').classList.remove('pure');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   });
 
   /* 番茄钟 */
