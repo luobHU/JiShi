@@ -647,7 +647,8 @@ const escAttr = escHtml;
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error('存储失败', e); toast('存储空间不足，建议导出备份或清理'); } }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error('存储失败', e); toast('存储空间不足，建议导出备份或清理'); } },
+  removeItem(k) { try { localStorage.removeItem(k); } catch (e) { console.error('清除失败', e); } }
 };
 
 const K_REC = 'tt_records_v1', K_TIMER = 'tt_timer_v1', K_THEME = 'tt_theme_v1', K_MODE = 'tt_mode_v1', K_LASTPJ = 'tt_last_project', K_SCHED = 'tt_sched_v1', K_EXAM = 'tt_exam_v1', K_MOCK = 'tt_mockclock_v1', K_ACCENT = 'tt_accent_v1';
@@ -1115,13 +1116,16 @@ function drawPie() {
    ===================================================================== */
 let schedData = store.get(K_SCHED, null);
 const TODAY_STR = dateStr(new Date());
+
+// 修复：去除默认强塞的11月18日数据，纯净初始化
 if (!schedData || !schedData.cols || !schedData.rows) {
   schedData = {
     cols: [
-      { id: 'c1', name: '时间', fixed: true }, { id: 'c2', name: '项目', fixed: true }, { id: 'c3', name: '内容', fixed: true },
-      { id: 'col_' + TODAY_STR, name: TODAY_STR.slice(5), date: TODAY_STR, fixed: false }
+      { id: 'c1', name: '时间', fixed: true }, 
+      { id: 'c2', name: '项目', fixed: true }, 
+      { id: 'c3', name: '内容', fixed: true }
     ],
-    rows: [ { id: uid(), cells: { c1: '08:00', c2: '', c3: '', ['col_' + TODAY_STR]: 0 } } ]
+    rows: [ { id: uid(), cells: {} } ]
   };
   store.set(K_SCHED, schedData);
 }
@@ -1171,8 +1175,23 @@ $('#btnAddSchedCol').addEventListener('click', () => {
   const now = new Date(); const defaultName = `${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const colDate = dateStr(now);
   const newCol = { id: 'col_' + Date.now(), name: defaultName, date: colDate, fixed: false }; schedData.cols.push(newCol); saveSched(); renderSched(); updateCalendarDots();
 });
-$('#btnClearSched').addEventListener('click', () => { if (!confirm('确定要清空整个表格并重置吗？')) return; store.removeItem(K_SCHED); location.reload(); });
 
+// 修复：清空重置按钮
+$('#btnClearSched').addEventListener('click', () => {
+  if (!confirm('确定要清空整个表格并重置吗？所有打卡和日程数据将丢失。')) return;
+  schedData = {
+    cols: [
+      { id: 'c1', name: '时间', fixed: true }, 
+      { id: 'c2', name: '项目', fixed: true }, 
+      { id: 'c3', name: '内容', fixed: true }
+    ],
+    rows: [ { id: uid(), cells: {} } ]
+  };
+  saveSched(); renderSched(); updateCalendarDots();
+  toast('表格已清空重置');
+});
+
+/* --- 月历视图（放在抽屉里） --- */
 let currentCalYear = new Date().getFullYear(); let currentCalMonth = new Date().getMonth();
 function renderCalendar() {
   const grid = $('#calGrid'); const title = $('#calTitle'); title.textContent = `${currentCalYear}年${currentCalMonth + 1}月`;
@@ -1211,7 +1230,25 @@ $('#btnCloseDrawer').addEventListener('click', () => {
 $('#calPrevBtn').addEventListener('click', () => { currentCalMonth--; if (currentCalMonth < 0) { currentCalMonth = 11; currentCalYear--; } renderCalendar(); });
 $('#calNextBtn').addEventListener('click', () => { currentCalMonth++; if (currentCalMonth > 11) { currentCalMonth = 0; currentCalYear++; } renderCalendar(); });
 
+/* --- 每日详情与拍照（数据双向同步核心） --- */
 let currentDailyDate = '';
+
+// 全局方法：在弹窗中切换任务状态
+window.toggleDailyTaskState = function(rowId, date) {
+  let dateCol = schedData.cols.find(c => c.date === date);
+  if (!dateCol) return;
+  const row = schedData.rows.find(r => r.id === rowId);
+  if (!row) return;
+  let state = row.cells[dateCol.id] || 0;
+  state = (state + 1) % 3;
+  row.cells[dateCol.id] = state;
+  
+  saveSched(); 
+  renderSched(); // 同步到日程表
+  updateCalendarDots(); // 同步到月历圆点
+  openDailyPlan(date); // 刷新弹窗
+};
+
 $('#calGrid').addEventListener('click', e => {
   const dayEl = e.target.closest('.cal-day[data-date]'); if (!dayEl) return;
   openDailyPlan(dayEl.dataset.date);
@@ -1220,16 +1257,23 @@ function openDailyPlan(date) {
   currentDailyDate = date; $('#dailyDateTitle').textContent = `${date} 计划`;
   const dateCol = schedData.cols.find(c => c.date === date);
   const listDiv = $('#dailyPlanList');
-  if (!dateCol) { listDiv.innerHTML = '<div class="empty">当日暂无计划，请点击下方添加任务。</div>'; }
-  else {
-    const tasks = schedData.rows.filter(r => r.cells[dateCol.id] !== undefined || r.cells.c2);
-    if (!tasks.length) listDiv.innerHTML = '<div class="empty">当日暂无计划。</div>';
-    else {
+  
+  if (!dateCol) { 
+    listDiv.innerHTML = '<div class="empty">当日暂无计划，请点击下方添加任务。</div>'; 
+  } else {
+    // 找出这一天的所有任务（有内容的行）
+    const tasks = schedData.rows.filter(r => r.cells[dateCol.id] !== undefined || r.cells.c2 || r.cells.c3);
+    if (!tasks.length) {
+      listDiv.innerHTML = '<div class="empty">当日暂无计划。</div>';
+    } else {
       listDiv.innerHTML = tasks.map((row, idx) => {
         const photoKey = `photo_${date}`; const photoData = row.cells[photoKey] || '';
         const state = row.cells[dateCol.id] || 0;
+        // 添加点击切换状态的事件
         return `<div class="plan-item">
-          <div style="width:24px; height:24px; border-radius:6px; background:${state===1?'#22c55e':state===2?'#ef4444':'transparent'}; border:2px solid ${state===1?'#22c55e':state===2?'#ef4444':'var(--card-border)'}; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; flex-shrink:0;">${state===1?'✓':state===2?'✗':''}</div>
+          <div onclick="toggleDailyTaskState('${row.id}', '${date}')" style="width:24px; height:24px; flex-shrink:0; border-radius:6px; background:${state===1?'#22c55e':state===2?'#ef4444':'transparent'}; border:2px solid ${state===1?'#22c55e':state===2?'#ef4444':'var(--card-border)'}; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; cursor:pointer;">
+            ${state===1?'✓':state===2?'✗':''}
+          </div>
           <div class="plan-info">
             <span class="plan-time">${escHtml(row.cells.c1 || '')}</span>
             <span class="plan-title">${escHtml(row.cells.c2 || '')}</span>
@@ -1248,7 +1292,8 @@ $('#btnCloseDaily').addEventListener('click', () => $('#dailyPlanOverlay').class
 $('#btnAddDailyTask').addEventListener('click', () => {
   let dateCol = schedData.cols.find(c => c.date === currentDailyDate);
   if (!dateCol) { dateCol = { id: 'col_' + Date.now(), name: currentDailyDate.slice(5), date: currentDailyDate, fixed: false }; schedData.cols.push(dateCol); }
-  const newRow = { id: uid(), cells: { [dateCol.id]: 0 } }; schedData.rows.push(newRow); saveSched(); renderSched(); openDailyPlan(currentDailyDate);
+  const newRow = { id: uid(), cells: { [dateCol.id]: 0 } }; schedData.rows.push(newRow); 
+  saveSched(); renderSched(); updateCalendarDots(); openDailyPlan(currentDailyDate);
 });
 
 let currentPhotoRowId = null;
@@ -1265,7 +1310,19 @@ $('#photoInput').addEventListener('change', function(e) {
       canvas.width = width; canvas.height = height; ctx.drawImage(img, 0, 0, width, height);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.5);
       const row = schedData.rows.find(r => r.id === currentPhotoRowId);
-      if (row) { row.cells[`photo_${currentDailyDate}`] = dataUrl; saveSched(); openDailyPlan(currentDailyDate); toast('拍照打卡成功 📸'); }
+      
+      if (row) { 
+        row.cells[`photo_${currentDailyDate}`] = dataUrl; 
+        // 打卡后自动标记为已完成 (state 1)
+        const dateCol = schedData.cols.find(c => c.date === currentDailyDate);
+        if (dateCol) { row.cells[dateCol.id] = 1; }
+        
+        saveSched(); 
+        renderSched(); 
+        updateCalendarDots(); 
+        openDailyPlan(currentDailyDate); 
+        toast('拍照打卡成功 📸，任务状态已同步'); 
+      }
     };
     img.src = ev.target.result;
   };
