@@ -258,14 +258,12 @@ td.op-cell button:last-child{margin-right:0;}
   font-variant-numeric:tabular-nums;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  transition:font-size .3s ease;
 }
 .mc-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:18px;}
 .mc-bar label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600;}
 .mc-bar input[type=time]{width:140px;text-align:center;}
-/* 纯时间全屏模式 */
+/* 纯时间全屏模式：背景全屏，时间保持原大小 */
 #mcPureExit{display:none;position:absolute;bottom:6vh;}
-#mockClockOverlay.pure #mcDisplay{font-size:clamp(80px,24vw,300px);}
 #mockClockOverlay.pure #mcStatus,
 #mockClockOverlay.pure .mc-bar{display:none;}
 #mockClockOverlay.pure #mcPureExit{display:inline-block;}
@@ -313,6 +311,7 @@ td.op-cell button:last-child{margin-right:0;}
     <button data-mode="exam">📊 行测</button>
   </nav>
   <div class="top-right">
+    <button class="icon-btn" id="btnColor"><span>🎨</span><span class="lbl">配色</span></button>
     <button class="icon-btn" id="btnFullscreen"><span>⛶</span><span class="lbl">全屏</span></button>
     <button class="icon-btn" id="btnSticky"><span>📅</span><span class="lbl">月历</span></button>
     <button class="icon-btn" id="btnTheme"><span id="themeIcon">🌙</span><span class="lbl">夜间</span></button>
@@ -329,8 +328,8 @@ td.op-cell button:last-child{margin-right:0;}
         <button id="btnBackup" class="ghost">💾 导出数据</button>
         <button id="btnRestore" class="ghost" style="position:relative;">📥 导入数据<input type="file" id="restoreInput" accept=".json" style="position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; cursor:pointer;"></button>
       </div>
-      <div id="bigClock" style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(58px,15vh,180px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;">
-        <span id="clockHM">00:00</span><span id="clockS" style="font-size:.28em;opacity:.55;margin-left:.14em;">00</span>
+      <div id="bigClock" style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(58px,15vh,180px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;">
+        <span id="clockHM">00:00</span><span style="margin:0 .04em;opacity:.35;">:</span><span id="clockS" style="font-size:.45em;opacity:.75;">00</span>
       </div>
       <div id="bigDate" style="margin-top:20px;font-size:clamp(14px,2vh,21px);color:var(--muted);font-weight:600;">加载中…</div>
       <div style="margin-top:36px;color:var(--muted);font-size:13px;opacity:.75;">北京时间 · 专注从此刻开始</div>
@@ -463,10 +462,10 @@ td.op-cell button:last-child{margin-right:0;}
 <!-- 隐藏的图片上传控件 -->
 <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;">
 
-<!-- ===== 全屏时钟（原样大时钟，非翻页） ===== -->
+<!-- ===== 全屏时钟（原样大时钟，非翻页，含秒） ===== -->
 <div id="fullClockOverlay">
-  <div style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(80px,22vh,260px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;">
-    <span id="fcHM">00:00</span><span id="fcS" style="font-size:.28em;opacity:.55;margin-left:.14em;">00</span>
+  <div style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(80px,22vh,260px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;">
+    <span id="fcHM">00:00</span><span style="margin:0 .04em;opacity:.35;">:</span><span id="fcS" style="font-size:.45em;opacity:.75;">00</span>
   </div>
   <div id="fcDate" style="margin-top:24px;font-size:clamp(16px,2.6vh,26px);color:var(--muted);font-weight:600;">加载中…</div>
   <button id="fcClose" class="ghost" style="position:absolute;bottom:6vh;">退出全屏时钟</button>
@@ -514,7 +513,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error('存储失败', e); toast('存储空间不足，建议导出备份或清理'); } }
 };
 
-const K_REC = 'tt_records_v1', K_TIMER = 'tt_timer_v1', K_THEME = 'tt_theme_v1', K_MODE = 'tt_mode_v1', K_LASTPJ = 'tt_last_project', K_SCHED = 'tt_sched_v1', K_EXAM = 'tt_exam_v1', K_MOCK = 'tt_mockclock_v1';
+const K_REC = 'tt_records_v1', K_TIMER = 'tt_timer_v1', K_THEME = 'tt_theme_v1', K_MODE = 'tt_mode_v1', K_LASTPJ = 'tt_last_project', K_SCHED = 'tt_sched_v1', K_EXAM = 'tt_exam_v1', K_MOCK = 'tt_mockclock_v1', K_ACCENT = 'tt_accent_v1';
 
 let _toastTimer = null;
 function toast(msg) {
@@ -532,6 +531,83 @@ function fmtDateTime(ts) {
 }
 function dateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function getWeekKey(ts) { const d = new Date(ts); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return dateStr(d); }
+
+/* =====================================================================
+   0.1 配色方案
+   ===================================================================== */
+const PRESET_COLORS = [
+  { name: '青绿', a: '#17a89a', b: '#4dd6c4' },
+  { name: '橙红', a: '#e2603f', b: '#ff9a72' },
+  { name: '翠绿', a: '#10b981', b: '#34d399' },
+  { name: '紫罗兰', a: '#8b5cf6', b: '#a78bfa' },
+  { name: '深海青', a: '#2fd0d8', b: '#8bf5ec' },
+  { name: '天蓝', a: '#38b6ee', b: '#8ad9ff' },
+  { name: '薄荷', a: '#2dd4bf', b: '#5eead4' },
+  { name: '淡紫', a: '#a78bfa', b: '#c4b5fd' },
+];
+
+function applyAccent() {
+  const saved = store.get(K_ACCENT, null);
+  if (saved && saved.a && saved.b) {
+    document.body.style.setProperty('--accent', saved.a);
+    document.body.style.setProperty('--accent2', saved.b);
+  } else {
+    document.body.style.removeProperty('--accent');
+    document.body.style.removeProperty('--accent2');
+  }
+}
+
+function openColorPanel() {
+  const saved = store.get(K_ACCENT, null);
+  const currentA = saved ? saved.a : '';
+  const currentB = saved ? saved.b : '';
+  const swatches = PRESET_COLORS.map(c => `
+    <div class="color-swatch" data-a="${c.a}" data-b="${c.b}"
+      style="background:linear-gradient(135deg,${c.a},${c.b});aspect-ratio:1;border-radius:12px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:6px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s;">
+      ${c.name}
+    </div>`).join('');
+  openModal(`
+    <h3>🎨 配色方案</h3>
+    <p class="muted" style="margin-top:0;">选择一套基础配色组合，立即生效</p>
+    <button class="ghost" id="colorAuto" style="width:100%;margin-bottom:14px;">✨ 自动跟随模式（默认）</button>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">${swatches}</div>
+    <div style="border-top:1px dashed var(--card-border);padding-top:14px;">
+      <p class="muted" style="margin:0 0 8px;">自定义两个颜色</p>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <input type="color" id="customA" value="${currentA || '#17a89a'}" style="width:56px;height:44px;padding:2px;flex:0 0 auto;">
+        <input type="color" id="customB" value="${currentB || '#4dd6c4'}" style="width:56px;height:44px;padding:2px;flex:0 0 auto;">
+        <button class="primary mini" id="applyCustom" style="flex:1;">应用自定义</button>
+      </div>
+    </div>
+    <div class="modal-actions"><button class="ghost" id="colorClose">关闭</button></div>
+  `, (box, close) => {
+    box.querySelector('#colorAuto').onclick = () => {
+      store.set(K_ACCENT, null);
+      applyAccent();
+      close();
+      toast('已恢复自动跟随模式');
+    };
+    box.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.onmouseenter = () => sw.style.transform = 'scale(1.05)';
+      sw.onmouseleave = () => sw.style.transform = 'scale(1)';
+      sw.onclick = () => {
+        store.set(K_ACCENT, { a: sw.dataset.a, b: sw.dataset.b });
+        applyAccent();
+        close();
+        toast('配色已应用');
+      };
+    });
+    box.querySelector('#applyCustom').onclick = () => {
+      const a = box.querySelector('#customA').value;
+      const b = box.querySelector('#customB').value;
+      store.set(K_ACCENT, { a, b });
+      applyAccent();
+      close();
+      toast('自定义配色已应用');
+    };
+    box.querySelector('#colorClose').onclick = close;
+  });
+}
 
 /* 导出与导入 */
 $('#btnBackup').addEventListener('click', () => {
@@ -611,7 +687,7 @@ function triggerAlarm() {
 }
 
 /* =====================================================================
-   2. 时间 & 全屏时钟（保持原样大时钟）
+   2. 时间 & 全屏时钟（含秒）
    ===================================================================== */
 const WEEK_CN = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 
@@ -673,7 +749,7 @@ function mockElapsedMs() {
 function renderMockClock() {
   const disp = $('#mcDisplay'); if (!disp) return;
   const totalSec = mockClock.startSeconds + Math.floor(mockElapsedMs() / 1000);
-  const daySec = ((totalSec % 86400) + 86400) % 86400; // 24 小时循环
+  const daySec = ((totalSec % 86400) + 86400) % 86400;
   const h = Math.floor(daySec / 3600), m = Math.floor((daySec % 3600) / 60), s = daySec % 60;
   disp.textContent = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
   const btn = $('#mcStartBtn'); if (btn) btn.textContent = mockClock.running ? '暂停' : '开始';
@@ -1301,6 +1377,7 @@ function bindEvents() {
   $$('.tabs button').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
   $('#btnTheme').addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
   $('#btnFullscreen').addEventListener('click', toggleFullscreen);
+  $('#btnColor').addEventListener('click', openColorPanel);
 
   /* 全屏时钟 */
   $('#btnFullClock').addEventListener('click', toggleFullClock);
@@ -1339,7 +1416,7 @@ function bindEvents() {
     mockClock.running = false; mockClock.runStart = null; mockClock.elapsedBase = 0;
     saveMockClock(); renderMockClock();
   });
-  /* 模考纯时间全屏 */
+  /* 模考纯时间全屏：背景全屏，时间保持原大小 */
   $('#mcFullBtn').addEventListener('click', () => {
     $('#mockClockOverlay').classList.add('pure');
     const el = document.documentElement;
@@ -1375,6 +1452,7 @@ function bindEvents() {
 
 function init() {
   applyTheme(store.get(K_THEME, false));
+  applyAccent();
   loadTimer(); updateStartBtn(); tickTimer();
   const mins = Math.round(timer.totalMs / 60000); const setEl = $('#setMinutes'); if (setEl) setEl.value = mins > 0 ? mins : 25;
   setTimerMode(timer.mode);
