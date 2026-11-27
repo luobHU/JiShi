@@ -235,7 +235,8 @@ td.op-cell button:last-child{margin-right:0;}
 #schedTable th:nth-child(3) {z-index: 4;}
 #schedTable input {border: none;background: transparent;text-align: center;outline: none;min-height: auto;padding: 4px;color: var(--text);}
 #schedTable input:focus {background: rgba(130,150,190,.15);border-radius: 6px;}
-.col-del-btn {display: inline-block;margin-left: 6px;color: #ef4444;cursor: pointer;font-size: 16px;font-weight: 900;vertical-align: middle;}
+.col-del-btn {background: transparent;border: none;color: #ef4444;cursor: pointer;font-size: 16px;font-weight: 900;padding: 4px;display: flex;align-items: center;justify-content: center;}
+.col-del-btn:hover {background: rgba(239, 68, 68, 0.1);border-radius: 50%;}
 .row-del-btn {color: #ef4444;background: transparent;border: none;cursor: pointer;font-size: 18px;padding: 4px 8px;}
 .check-box {width: 26px;height: 26px;border: 2px solid var(--card-border);border-radius: 6px;margin: 0 auto;cursor: pointer;display: flex;align-items: center;justify-content: center;background: transparent;transition: all 0.2s;}
 .check-box.state-1 {background: #22c55e;border-color: #22c55e;color: #fff;}
@@ -1133,10 +1134,17 @@ function saveSched() { store.set(K_SCHED, schedData); }
 
 function renderSched() {
   const head = $('#schedHead'); const body = $('#schedBody');
+  
+  // 表头渲染：把删除按钮改得更明显
   head.innerHTML = `<tr>${schedData.cols.map((col, idx) => `
-    <th><input type="text" value="${escAttr(col.name)}" data-col-id="${col.id}" class="col-name-input">
-    ${(!col.fixed && idx > 2) ? `<span class="col-del-btn" data-col-id="${col.id}" title="删除此列">×</span>` : ''}</th>`).join('')}
+    <th>
+      <div style="display:flex; align-items:center; justify-content:center; gap:4px; padding: 2px;">
+        <input type="text" value="${escAttr(col.name)}" data-col-id="${col.id}" class="col-name-input" style="width:auto; min-width:50px; max-width:100px;">
+        ${(!col.fixed) ? `<button class="col-del-btn" data-col-id="${col.id}" title="删除此列">✕</button>` : ''}
+      </div>
+    </th>`).join('')}
     <th style="border-right:none; position:sticky; right:0; z-index:5; background:var(--card-solid);">操作</th></tr>`;
+
   body.innerHTML = schedData.rows.map(row => `
     <tr>${schedData.cols.map((col, idx) => {
       if (idx < 3) return `<td><input type="text" value="${escAttr(row.cells[col.id] || '')}" data-row-id="${row.id}" data-col-id="${col.id}" class="cell-input"></td>`;
@@ -1157,7 +1165,7 @@ function handleSchedInput(e) {
 $('#schedHead').addEventListener('input', handleSchedInput); $('#schedBody').addEventListener('input', handleSchedInput);
 $('#schedHead').addEventListener('click', e => {
   const delBtn = e.target.closest('.col-del-btn'); if (delBtn) {
-    if (!confirm('确定删除这一列吗？数据将丢失。')) return; const colId = delBtn.dataset.colId;
+    if (!confirm('确定删除这一列吗？该日期的所有打卡数据将丢失。')) return; const colId = delBtn.dataset.colId;
     schedData.cols = schedData.cols.filter(c => c.id !== colId); schedData.rows.forEach(r => { delete r.cells[colId]; }); saveSched(); renderSched(); updateCalendarDots();
   }
 });
@@ -1176,7 +1184,6 @@ $('#btnAddSchedCol').addEventListener('click', () => {
   const newCol = { id: 'col_' + Date.now(), name: defaultName, date: colDate, fixed: false }; schedData.cols.push(newCol); saveSched(); renderSched(); updateCalendarDots();
 });
 
-// 修复：清空重置按钮
 $('#btnClearSched').addEventListener('click', () => {
   if (!confirm('确定要清空整个表格并重置吗？所有打卡和日程数据将丢失。')) return;
   schedData = {
@@ -1233,7 +1240,6 @@ $('#calNextBtn').addEventListener('click', () => { currentCalMonth++; if (curren
 /* --- 每日详情与拍照（数据双向同步核心） --- */
 let currentDailyDate = '';
 
-// 全局方法：在弹窗中切换任务状态
 window.toggleDailyTaskState = function(rowId, date) {
   let dateCol = schedData.cols.find(c => c.date === date);
   if (!dateCol) return;
@@ -1261,15 +1267,14 @@ function openDailyPlan(date) {
   if (!dateCol) { 
     listDiv.innerHTML = '<div class="empty">当日暂无计划，请点击下方添加任务。</div>'; 
   } else {
-    // 找出这一天的所有任务（有内容的行）
-    const tasks = schedData.rows.filter(r => r.cells[dateCol.id] !== undefined || r.cells.c2 || r.cells.c3);
+    // 只显示该日期下有打卡状态的行
+    const tasks = schedData.rows.filter(r => r.cells[dateCol.id] !== undefined);
     if (!tasks.length) {
       listDiv.innerHTML = '<div class="empty">当日暂无计划。</div>';
     } else {
       listDiv.innerHTML = tasks.map((row, idx) => {
         const photoKey = `photo_${date}`; const photoData = row.cells[photoKey] || '';
         const state = row.cells[dateCol.id] || 0;
-        // 添加点击切换状态的事件
         return `<div class="plan-item">
           <div onclick="toggleDailyTaskState('${row.id}', '${date}')" style="width:24px; height:24px; flex-shrink:0; border-radius:6px; background:${state===1?'#22c55e':state===2?'#ef4444':'transparent'}; border:2px solid ${state===1?'#22c55e':state===2?'#ef4444':'var(--card-border)'}; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; cursor:pointer;">
             ${state===1?'✓':state===2?'✗':''}
@@ -1289,11 +1294,41 @@ function openDailyPlan(date) {
   $('#dailyPlanOverlay').classList.add('active');
 }
 $('#btnCloseDaily').addEventListener('click', () => $('#dailyPlanOverlay').classList.remove('active'));
+
+// 月历“添加任务”表单升级：类似行测录入
 $('#btnAddDailyTask').addEventListener('click', () => {
-  let dateCol = schedData.cols.find(c => c.date === currentDailyDate);
-  if (!dateCol) { dateCol = { id: 'col_' + Date.now(), name: currentDailyDate.slice(5), date: currentDailyDate, fixed: false }; schedData.cols.push(dateCol); }
-  const newRow = { id: uid(), cells: { [dateCol.id]: 0 } }; schedData.rows.push(newRow); 
-  saveSched(); renderSched(); updateCalendarDots(); openDailyPlan(currentDailyDate);
+  openModal(`
+    <h3>➕ 添加日程任务</h3>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:15px;">
+      <label class="field"><span>时间</span><input type="text" id="addTime" placeholder="例如 08:00"></label>
+      <label class="field"><span>项目</span><input type="text" id="addProject" placeholder="例如 学习"></label>
+    </div>
+    <label class="field" style="margin-bottom:15px;"><span>内容</span><input type="text" id="addContent" placeholder="具体任务内容"></label>
+    <div class="modal-actions">
+      <button class="ghost" id="addCancel">取消</button>
+      <button class="primary" id="addSave">保存</button>
+    </div>
+  `, (box, close) => {
+    box.querySelector('#addCancel').onclick = close;
+    box.querySelector('#addSave').onclick = () => {
+      const time = box.querySelector('#addTime').value.trim();
+      const project = box.querySelector('#addProject').value.trim();
+      const content = box.querySelector('#addContent').value.trim();
+      if (!time && !project && !content) { toast('请至少填写一项任务内容'); return; }
+      
+      let dateCol = schedData.cols.find(c => c.date === currentDailyDate);
+      if (!dateCol) { 
+        dateCol = { id: 'col_' + Date.now(), name: currentDailyDate.slice(5), date: currentDailyDate, fixed: false }; 
+        schedData.cols.push(dateCol); 
+      }
+      
+      // 强制给一个状态 0 (未完成)
+      const newRow = { id: uid(), cells: { c1: time, c2: project, c3: content, [dateCol.id]: 0 } };
+      schedData.rows.push(newRow);
+      
+      saveSched(); renderSched(); updateCalendarDots(); openDailyPlan(currentDailyDate); close(); toast('任务已添加');
+    };
+  });
 });
 
 let currentPhotoRowId = null;
@@ -1583,7 +1618,6 @@ function toggleFullscreen() {
   else { if (doc.exitFullscreen) doc.exitFullscreen().catch(()=>{}); else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen(); }
 }
 
-/* 头部高度动态计算：适配竖屏两行 / 横屏单行 / 平板单行 */
 function updateHeaderOffset() {
   const header = document.querySelector('header');
   if (!header) return;
