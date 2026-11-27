@@ -328,8 +328,9 @@ td.op-cell button:last-child{margin-right:0;}
         <button id="btnBackup" class="ghost">💾 导出数据</button>
         <button id="btnRestore" class="ghost" style="position:relative;">📥 导入数据<input type="file" id="restoreInput" accept=".json" style="position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; cursor:pointer;"></button>
       </div>
+      <!-- 修改点1：时分秒同大小同颜色 -->
       <div id="bigClock" style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(58px,15vh,180px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;">
-        <span id="clockHM">00:00</span><span style="margin:0 .04em;opacity:.35;">:</span><span id="clockS" style="font-size:.45em;opacity:.75;">00</span>
+        <span id="clockHM">00:00</span><span style="margin:0 .04em;">:</span><span id="clockS">00</span>
       </div>
       <div id="bigDate" style="margin-top:20px;font-size:clamp(14px,2vh,21px);color:var(--muted);font-weight:600;">加载中…</div>
       <div style="margin-top:36px;color:var(--muted);font-size:13px;opacity:.75;">北京时间 · 专注从此刻开始</div>
@@ -464,8 +465,9 @@ td.op-cell button:last-child{margin-right:0;}
 
 <!-- ===== 全屏时钟（原样大时钟，非翻页，含秒） ===== -->
 <div id="fullClockOverlay">
+  <!-- 修改点2：全屏时钟时分秒同大小同颜色 -->
   <div style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(80px,22vh,260px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;">
-    <span id="fcHM">00:00</span><span style="margin:0 .04em;opacity:.35;">:</span><span id="fcS" style="font-size:.45em;opacity:.75;">00</span>
+    <span id="fcHM">00:00</span><span style="margin:0 .04em;">:</span><span id="fcS">00</span>
   </div>
   <div id="fcDate" style="margin-top:24px;font-size:clamp(16px,2.6vh,26px);color:var(--muted);font-weight:600;">加载中…</div>
   <button id="fcClose" class="ghost" style="position:absolute;bottom:6vh;">退出全屏时钟</button>
@@ -533,17 +535,15 @@ function dateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(
 function getWeekKey(ts) { const d = new Date(ts); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return dateStr(d); }
 
 /* =====================================================================
-   0.1 配色方案
+   0.1 配色方案 (修改点3：替换为图片配色模板)
    ===================================================================== */
 const PRESET_COLORS = [
-  { name: '青绿', a: '#17a89a', b: '#4dd6c4' },
-  { name: '橙红', a: '#e2603f', b: '#ff9a72' },
-  { name: '翠绿', a: '#10b981', b: '#34d399' },
-  { name: '紫罗兰', a: '#8b5cf6', b: '#a78bfa' },
-  { name: '深海青', a: '#2fd0d8', b: '#8bf5ec' },
-  { name: '天蓝', a: '#38b6ee', b: '#8ad9ff' },
-  { name: '薄荷', a: '#2dd4bf', b: '#5eead4' },
-  { name: '淡紫', a: '#a78bfa', b: '#c4b5fd' },
+  { name: '茉莉蜜豆奶', colors: ['#dcc1e0', '#f7d68d', '#faf4aa', '#da6483'], a: '#da6483', b: '#f7d68d' },
+  { name: '树莓荔枝卷', colors: ['#f9879a', '#ffe48f', '#d9c7ef', '#cbf1f7'], a: '#f9879a', b: '#d9c7ef' },
+  { name: '西瓜酱汁', colors: ['#321a30', '#f5efdd', '#c0d8c0', '#e62b53'], a: '#e62b53', b: '#321a30' },
+  { name: '小茶狐狸', colors: ['#af604f', '#584849', '#e29068', '#c6cdad'], a: '#af604f', b: '#e29068' },
+  { name: '海盐冰茶', colors: ['#eb9faa', '#f7d2d5', '#fceff0', '#c0cee4'], a: '#eb9faa', b: '#c0cee4' },
+  { name: '糯米雪糕', colors: ['#67b3db', '#9edaf1', '#cdeef8', '#fffdbd'], a: '#67b3db', b: '#fffdbd' },
 ];
 
 function applyAccent() {
@@ -561,16 +561,20 @@ function openColorPanel() {
   const saved = store.get(K_ACCENT, null);
   const currentA = saved ? saved.a : '';
   const currentB = saved ? saved.b : '';
+
   const swatches = PRESET_COLORS.map(c => `
-    <div class="color-swatch" data-a="${c.a}" data-b="${c.b}"
-      style="background:linear-gradient(135deg,${c.a},${c.b});aspect-ratio:1;border-radius:12px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:6px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s;">
-      ${c.name}
+    <div class="color-swatch-group" data-a="${c.a}" data-b="${c.b}" style="cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;border:1px solid var(--card-border);transition:all .15s;background:var(--card-solid);">
+      <div style="display:flex;gap:2px;height:44px;border-radius:8px;overflow:hidden;">
+        ${c.colors.map(col => `<div style="flex:1;background:${col};"></div>`).join('')}
+      </div>
+      <div style="font-size:12px;font-weight:700;text-align:center;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name}</div>
     </div>`).join('');
+
   openModal(`
     <h3>🎨 配色方案</h3>
-    <p class="muted" style="margin-top:0;">选择一套基础配色组合，立即生效</p>
+    <p class="muted" style="margin-top:0;">选择一套图片配色主题，立即生效</p>
     <button class="ghost" id="colorAuto" style="width:100%;margin-bottom:14px;">✨ 自动跟随模式（默认）</button>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">${swatches}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(130px, 1fr));gap:10px;margin-bottom:16px;">${swatches}</div>
     <div style="border-top:1px dashed var(--card-border);padding-top:14px;">
       <p class="muted" style="margin:0 0 8px;">自定义两个颜色</p>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -587,14 +591,14 @@ function openColorPanel() {
       close();
       toast('已恢复自动跟随模式');
     };
-    box.querySelectorAll('.color-swatch').forEach(sw => {
-      sw.onmouseenter = () => sw.style.transform = 'scale(1.05)';
+    box.querySelectorAll('.color-swatch-group').forEach(sw => {
+      sw.onmouseenter = () => sw.style.transform = 'scale(1.03)';
       sw.onmouseleave = () => sw.style.transform = 'scale(1)';
       sw.onclick = () => {
         store.set(K_ACCENT, { a: sw.dataset.a, b: sw.dataset.b });
         applyAccent();
         close();
-        toast('配色已应用');
+        toast('配色已应用：' + sw.querySelector('div:last-child').textContent);
       };
     });
     box.querySelector('#applyCustom').onclick = () => {
