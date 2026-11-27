@@ -120,27 +120,12 @@ button{font-family:inherit;}
 .mini{padding:7px 13px;font-size:12.5px;border-radius:9px;min-height:36px;}
 .big{padding:14px 34px;font-size:15px;}
 
-input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{
+input[type=number],input[type=text],input[type=time],select,textarea{
   background:rgba(255,255,255,.66);border:1px solid var(--card-border);color:var(--text);border-radius:11px;padding:11px 13px;
   font-size:16px;font-family:inherit;outline:none;transition:.22s;width:100%;min-height:44px;
 }
-body.dark input[type=number],body.dark input[type=text],body.dark input[type=date],body.dark input[type=time],body.dark select,body.dark textarea{background:rgba(255,255,255,.06);}
+body.dark input[type=number],body.dark input[type=text],body.dark input[type=time],body.dark select,body.dark textarea{background:rgba(255,255,255,.06);}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(80,140,255,.16);}
-
-/* ============ 补充缺失样式 ============ */
-.muted{color:var(--muted);font-size:13px;}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--muted);}
-.field > span{font-size:12.5px;}
-.legend-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;font-size:13px;transition:background .2s;}
-.legend-item:hover{background:rgba(130,150,190,.1);}
-.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
-.legend-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--text);}
-.legend-val{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;}
-
-/* ============ 时间模式切换器（弹窗内） ============ */
-.time-mode-tabs {display: inline-flex;gap: 4px;padding: 4px;border-radius: 999px;background: rgba(130,150,190,.14);margin-bottom: 14px;}
-.time-mode-tabs button {border: none;background: transparent;color: var(--muted);padding: 8px 20px;border-radius: 999px;font-size: 13px;font-weight: 700;cursor: pointer;transition: all .2s;font-family: inherit;}
-.time-mode-tabs button.active {background: var(--card-solid);color: var(--accent);}
 
 /* ============ 表格 ============ */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
@@ -158,24 +143,14 @@ td.op-cell button:last-child{margin-right:0;}
 #schedTable {border-collapse: separate;border-spacing: 0;width: max-content;}
 #schedTable th, #schedTable td {border-right: 1px solid var(--card-border);border-bottom: 1px solid var(--card-border);padding: 8px 10px;text-align: center;vertical-align: middle;background: var(--card-solid);}
 #schedTable th {position: sticky;top: 0;z-index: 3;font-size: 13px;font-weight: 700;color: var(--text);}
-#schedTable th:nth-child(1), #schedTable td:nth-child(1) {position: sticky;left: 0;z-index: 2;min-width: 118px;}
-#schedTable th:nth-child(2), #schedTable td:nth-child(2) {position: sticky;left: 118px;z-index: 2;min-width: 100px;}
-#schedTable th:nth-child(3), #schedTable td:nth-child(3) {position: sticky;left: 218px;z-index: 2;min-width: 140px;}
+#schedTable th:nth-child(1), #schedTable td:nth-child(1) {position: sticky;left: 0;z-index: 2;min-width: 90px;}
+#schedTable th:nth-child(2), #schedTable td:nth-child(2) {position: sticky;left: 90px;z-index: 2;min-width: 100px;}
+#schedTable th:nth-child(3), #schedTable td:nth-child(3) {position: sticky;left: 190px;z-index: 2;min-width: 140px;}
 #schedTable th:nth-child(1) {z-index: 4;}
 #schedTable th:nth-child(2) {z-index: 4;}
 #schedTable th:nth-child(3) {z-index: 4;}
 #schedTable input {border: none;background: transparent;text-align: center;outline: none;min-height: auto;padding: 4px;color: var(--text);}
 #schedTable input:focus {background: rgba(130,150,190,.15);border-radius: 6px;}
-
-#schedTable td.time-cell-td {position: relative;padding-right: 30px;}
-#schedTable td.time-cell-td input {font-size: 13px;padding-right: 22px;}
-.time-pick-btn {
-  position: absolute;right: 4px;top: 50%;transform: translateY(-50%);
-  background: transparent;border: none;cursor: pointer;font-size: 14px;color: var(--muted);
-  padding: 4px 6px;border-radius: 6px;transition: all .2s;line-height: 1;opacity: .55;
-}
-.time-pick-btn:hover {background: rgba(130,150,190,.15);color: var(--accent);opacity: 1;}
-
 .col-del-btn {display: inline-block;margin-left: 6px;color: #ef4444;cursor: pointer;font-size: 16px;font-weight: 900;vertical-align: middle;}
 .row-del-btn {color: #ef4444;background: transparent;border: none;cursor: pointer;font-size: 18px;padding: 4px 8px;}
 .check-box {width: 26px;height: 26px;border: 2px solid var(--card-border);border-radius: 6px;margin: 0 auto;cursor: pointer;display: flex;align-items: center;justify-content: center;background: transparent;transition: all 0.2s;}
@@ -247,72 +222,41 @@ td.op-cell button:last-child{margin-right:0;}
 .radio-chip{display:flex;align-items:center;gap:7px;padding:11px 16px;border-radius:11px;border:1px solid var(--card-border);cursor:pointer;font-size:14px;font-weight:600;}
 .radio-chip input{accent-color:var(--accent);width:18px;height:18px;}
 
-/* ============ 配色选择器 ============ */
-.theme-picker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; max-height: 40vh; overflow-y: auto; padding-right: 5px; }
-.theme-card { border: 1px solid var(--card-border); border-radius: 12px; padding: 10px; cursor: pointer; transition: all .2s; background: var(--card-solid); position: relative; }
-.theme-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
-.theme-card.active { border-color: var(--accent); border-width: 2px; box-shadow: 0 0 0 2px rgba(80,140,255,.2); }
-.theme-colors { display: flex; gap: 4px; margin-bottom: 8px; height: 30px; border-radius: 6px; overflow: hidden; }
-.theme-colors div { flex: 1; }
-.theme-name { font-size: 13px; font-weight: 700; text-align: center; color: var(--text); }
-.custom-theme-editor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 15px; border-top: 1px dashed var(--card-border); }
-.color-field { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--muted); background: rgba(130,150,190,.08); padding: 6px 10px; border-radius: 8px; }
-.color-field input[type="color"] { width: 32px; height: 32px; padding: 0; border: none; background: none; cursor: pointer; outline: none; }
+/* ============ 全屏时钟 ============ */
+#fullClockOverlay{
+  position:fixed;inset:0;z-index:999;display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
+}
+#fullClockOverlay.active{display:flex;}
 
-/* ============ 番茄钟全屏 (含翻页) ============ */
-#pomoFlipOverlay {
-  position: fixed; inset: 0; z-index: 999;
-  background: rgba(0,0,0,0.65);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  display: none; flex-direction: column; align-items: center; justify-content: center;
-  color: var(--text); font-family: sans-serif;
+/* ============ 模考时钟 ============ */
+#mockClockOverlay{
+  position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:24px;
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
 }
-#pomoFlipOverlay.active { display: flex; }
-.pomo-flip-wrap { display: flex; gap: min(2vw,2vh); align-items: center; justify-content: center; margin-top: -10vh; }
-.pomo-flip-group { display: flex; gap: min(1.5vw,1.5vh); }
-.pomo-flip-card {
-  position: relative; width: calc(min(20vw, 30vh) * 0.72); height: min(20vw, 30vh);
-  background: var(--card-solid); border-radius: min(2vw,2vh);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 0 0 1px var(--card-border);
-  display: flex; align-items: center; justify-content: center;
-  font-size: calc(min(20vw, 30vh) * 0.8); font-weight: 800; color: var(--accent);
-  perspective: 400px;
+#mockClockOverlay.active{display:flex;}
+#mcDisplay{
+  font-size:clamp(64px,17vw,200px);font-weight:800;line-height:1;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.pomo-flip-card::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: var(--card-border); z-index: 2; opacity: .5; }
-.pomo-flip-colon { font-size: calc(min(20vw, 30vh) * 0.6); font-weight: 800; color: var(--accent); margin: 0 min(1vw,1vh); opacity: 0.8; }
-.pomo-flip-task { margin-top: 5vh; font-size: clamp(16px, 3vh, 24px); color: var(--text); opacity: .7; font-weight: 500; letter-spacing: 2px; }
-.pomo-flip-ctrl { position: absolute; bottom: 8vh; display: flex; gap: 15px; }
-.pomo-flip-ctrl button {
-  background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text);
-  padding: 14px 36px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer;
-  transition: .2s; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-.pomo-flip-ctrl button:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
-.pomo-flip-ctrl button:active { transform: scale(.95); }
-.pomo-flip-anim { animation: flipDown 0.6s ease-in; }
+.mc-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:18px;}
+.mc-bar label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:600;}
+.mc-bar input[type=time]{width:140px;text-align:center;}
 
-/* ============ Toast / 闪烁 / 原翻页时钟 ============ */
+/* ============ Toast / 闪烁 ============ */
 #toast{position:fixed;left:50%;bottom:42px;transform:translate(-50%,26px);background:rgba(20,32,50,.92);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:2000;white-space:nowrap;}
 #toast.show{opacity:1;transform:translate(-50%,0);}
 #flashOverlay{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(120,210,255,.55),rgba(120,210,255,.04) 72%);}
 #flashOverlay.on{animation:breathe 1s ease-in-out 5;}
 @keyframes breathe{0%,100%{opacity:0;}50%{opacity:1;}}
 
+/* ============ 其他 ============ */
 .shake{animation:shake .5s;border-color:#ef4444 !important;}
 @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
-
-#flipClockOverlay{position:fixed;inset:0;z-index:999;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;}
-#flipClockOverlay.active{display:flex;}
-.flip-wrap{display:flex;gap:min(2vw,2vh);align-items:center;justify-content:center;margin-top:-5vh;}
-.flip-group{display:flex;gap:min(1.5vw,1.5vh);}
-.flip-card{position:relative;width:calc(min(15vw,25vh)*0.72);height:min(15vw,25vh);background:#1a1a1a;border-radius:min(2vw,2vh);box-shadow:0 5px 15px rgba(255,255,255,0.05),inset 0 0 0 1px rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:calc(min(15vw,25vh)*0.8);font-weight:bold;color:#fff;perspective:400px;}
-.flip-card::after{content:'';position:absolute;top:50%;left:0;width:100%;height:1px;background:#000;z-index:2;}
-.flip-colon{font-size:calc(min(15vw,25vh)*0.6);font-weight:bold;color:#fff;margin:0 min(1vw,1vh);opacity:0.8;}
-.flip-anim{animation:flipDown 0.6s ease-in;}
-@keyframes flipDown{0%{transform:rotateX(0deg);}50%{transform:rotateX(-90deg);background:#333;}100%{transform:rotateX(0deg);}}
-#flipDate{margin-top:5vh;font-size:clamp(16px,3vh,24px);color:#888;font-weight:500;letter-spacing:2px;}
-#flipCloseBtn{position:absolute;bottom:5vh;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:12px 36px;border-radius:30px;font-size:16px;cursor:pointer;}
 
 /* ============ 适配 ============ */
 @media (pointer:coarse){
@@ -327,13 +271,11 @@ td.op-cell button:last-child{margin-right:0;}
   .icon-btn .lbl{display:none;}
   main{padding:84px 12px 60px;}
   .card{padding:16px;}
-  #schedTable th:nth-child(1), #schedTable td:nth-child(1) {min-width: 100px;}
-  #schedTable th:nth-child(2), #schedTable td:nth-child(2) {left: 100px;min-width: 80px;}
-  #schedTable th:nth-child(3), #schedTable td:nth-child(3) {left: 180px;min-width: 110px;}
-  .theme-picker-grid { grid-template-columns: 1fr; }
+  #schedTable th:nth-child(1), #schedTable td:nth-child(1) {min-width: 70px;}
+  #schedTable th:nth-child(2), #schedTable td:nth-child(2) {left: 70px;min-width: 80px;}
+  #schedTable th:nth-child(3), #schedTable td:nth-child(3) {left: 150px;min-width: 110px;}
 }
 </style>
-<style id="custom-theme-style"></style>
 </head>
 <body data-mode="time">
 
@@ -348,7 +290,6 @@ td.op-cell button:last-child{margin-right:0;}
     <button data-mode="exam">📊 行测</button>
   </nav>
   <div class="top-right">
-    <button class="icon-btn" id="btnThemePreset"><span>🎨</span><span class="lbl">配色</span></button>
     <button class="icon-btn" id="btnFullscreen"><span>⛶</span><span class="lbl">全屏</span></button>
     <button class="icon-btn" id="btnSticky"><span>📅</span><span class="lbl">月历</span></button>
     <button class="icon-btn" id="btnTheme"><span id="themeIcon">🌙</span><span class="lbl">夜间</span></button>
@@ -360,8 +301,8 @@ td.op-cell button:last-child{margin-right:0;}
   <section id="view-time" class="view active">
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 170px);">
       <div style="margin-bottom:20px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-        <button id="btnFlipMode" class="ghost">🕒 切换翻页时钟</button>
-        <button id="btnPipTime" class="ghost">🪟 悬浮小窗</button>
+        <button id="btnFullClock" class="ghost">🕒 全屏时钟</button>
+        <button id="btnMockClock" class="ghost">📝 模考时钟</button>
         <button id="btnBackup" class="ghost">💾 导出数据</button>
         <button id="btnRestore" class="ghost" style="position:relative;">📥 导入数据<input type="file" id="restoreInput" accept=".json" style="position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; cursor:pointer;"></button>
       </div>
@@ -389,8 +330,6 @@ td.op-cell button:last-child{margin-right:0;}
         <button id="btnStartPause" class="primary big">开始</button>
         <button id="btnReset" class="ghost">重置</button>
         <button id="btnFinish" class="ghost">结束并记录</button>
-        <button id="btnPomoFullscreen" class="ghost" style="color:var(--accent);border-color:var(--accent);">⛶ 全屏专注</button>
-        <button id="btnPipPomo" class="ghost" style="color:var(--accent);border-color:var(--accent);">🪟 悬浮小窗</button>
       </div>
       <div style="height:6px;border-radius:99px;background:rgba(130,150,190,.18);margin-top:22px;overflow:hidden;"><div id="progressBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
     </div>
@@ -423,8 +362,7 @@ td.op-cell button:last-child{margin-right:0;}
       <div class="card-head">
         <h3>📅 日程计划表</h3>
         <div class="head-tools">
-          <button id="btnAddSched" class="primary mini">📝 添加日程</button>
-          <button id="btnAddSchedRow" class="ghost mini">+ 添加空行</button>
+          <button id="btnAddSchedRow" class="ghost mini">+ 添加行</button>
           <button id="btnAddSchedCol" class="ghost mini">+ 添加日期列</button>
           <button id="btnClearSched" class="ghost mini danger">清空重置</button>
         </div>
@@ -432,7 +370,6 @@ td.op-cell button:last-child{margin-right:0;}
       <div class="schedule-wrap">
         <table id="schedTable"><thead id="schedHead"></thead><tbody id="schedBody"></tbody></table>
       </div>
-      <p class="muted" style="margin:12px 0 0;font-size:12.5px;">💡 时间列支持手动输入（如 <b>08:00</b> 或 <b>08:00-09:30</b>），也可点右侧 ⏱ 按钮快速选择时间点或时间段。</p>
     </div>
   </section>
 
@@ -502,33 +439,24 @@ td.op-cell button:last-child{margin-right:0;}
 <!-- 隐藏的图片上传控件 -->
 <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;">
 
-<!-- 画中画隐藏组件 -->
-<video id="pipVideo" autoplay muted playsinline style="display:none;"></video>
-<canvas id="pipCanvas" width="480" height="270" style="display:none;"></canvas>
-
-<!-- 原版翻页时钟（当前时间） -->
-<div id="flipClockOverlay">
-  <div class="flip-wrap">
-    <div class="flip-group" id="flipH"></div><div class="flip-colon">:</div>
-    <div class="flip-group" id="flipM"></div><div class="flip-colon">:</div>
-    <div class="flip-group" id="flipS"></div>
+<!-- ===== 全屏时钟（原样大时钟，非翻页） ===== -->
+<div id="fullClockOverlay">
+  <div style="display:flex;align-items:baseline;justify-content:center;font-size:clamp(80px,22vh,260px);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;">
+    <span id="fcHM">00:00</span><span id="fcS" style="font-size:.28em;opacity:.55;margin-left:.14em;">00</span>
   </div>
-  <div id="flipDate"></div>
-  <button id="flipCloseBtn">退出全屏时钟</button>
+  <div id="fcDate" style="margin-top:24px;font-size:clamp(16px,2.6vh,26px);color:var(--muted);font-weight:600;">加载中…</div>
+  <button id="fcClose" class="ghost" style="position:absolute;bottom:6vh;">退出全屏时钟</button>
 </div>
 
-<!-- 番茄钟专属全屏翻页 -->
-<div id="pomoFlipOverlay">
-  <div class="pomo-flip-wrap">
-    <div class="pomo-flip-group" id="pomoFlipM"></div>
-    <div class="pomo-flip-colon">:</div>
-    <div class="pomo-flip-group" id="pomoFlipS"></div>
-  </div>
-  <div class="pomo-flip-task" id="pomoFlipTask">保持专注，享受当下</div>
-  <div class="pomo-flip-ctrl">
-    <button id="pomoFlipToggle">暂停</button>
-    <button id="pomoFlipReset">重置</button>
-    <button id="pomoFlipClose">退出全屏</button>
+<!-- ===== 模考时钟 ===== -->
+<div id="mockClockOverlay">
+  <div id="mcDisplay">09:00:00</div>
+  <div id="mcStatus" style="color:var(--muted);font-weight:600;font-size:15px;">未开始</div>
+  <div class="mc-bar">
+    <label>起始时间 <input type="time" id="mcStartTime" value="09:00"></label>
+    <button id="mcStartBtn" class="primary">开始</button>
+    <button id="mcResetBtn" class="ghost">重置</button>
+    <button id="mcCloseBtn" class="ghost">退出</button>
   </div>
 </div>
 
@@ -536,7 +464,7 @@ td.op-cell button:last-child{margin-right:0;}
 
 <script>
 /* =====================================================================
-   0. 通用工具 & 数据备份 & App原生适配
+   0. 通用工具 & 数据备份
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -545,15 +473,12 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const escAttr = escHtml;
 
-const isApp = typeof plus !== 'undefined';
-
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error('存储失败', e); toast('存储空间不足，建议导出备份或清理'); } },
-  remove(k) { try { localStorage.removeItem(k); } catch (e) { console.error('删除失败', e); } }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.error('存储失败', e); toast('存储空间不足，建议导出备份或清理'); } }
 };
 
-const K_REC = 'tt_records_v1', K_TIMER = 'tt_timer_v1', K_THEME = 'tt_theme_v1', K_MODE = 'tt_mode_v1', K_LASTPJ = 'tt_last_project', K_SCHED = 'tt_sched_v1', K_EXAM = 'tt_exam_v1', K_THEME_COLOR = 'tt_theme_color_v1';
+const K_REC = 'tt_records_v1', K_TIMER = 'tt_timer_v1', K_THEME = 'tt_theme_v1', K_MODE = 'tt_mode_v1', K_LASTPJ = 'tt_last_project', K_SCHED = 'tt_sched_v1', K_EXAM = 'tt_exam_v1', K_MOCK = 'tt_mockclock_v1';
 
 let _toastTimer = null;
 function toast(msg) {
@@ -571,217 +496,24 @@ function fmtDateTime(ts) {
 }
 function dateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function getWeekKey(ts) { const d = new Date(ts); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return dateStr(d); }
-function cssColor(name, fallback) { const v = getComputedStyle(document.body).getPropertyValue(name).trim(); return v || fallback; }
 
-function parseTimeValue(str) {
-  const s = String(str || '').trim();
-  let m = s.match(/^(\d{1,2}:\d{2})\s*[-~—至]\s*(\d{1,2}:\d{2})$/);
-  if (m) return { mode: 'range', start: m[1], end: m[2] };
-  m = s.match(/^(\d{1,2}:\d{2})$/);
-  if (m) return { mode: 'point', point: m[1] };
-  return { mode: 'point', point: '' };
-}
-
-function hexToRgb(hex) {
-  let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
-}
-function mixColors(c1, c2, weight) {
-  const r1 = hexToRgb(c1), r2 = hexToRgb(c2);
-  if(!r1 || !r2) return c1;
-  const r = Math.round(r1.r * (1 - weight) + r2.r * weight);
-  const g = Math.round(r1.g * (1 - weight) + r2.g * weight);
-  const b = Math.round(r1.b * (1 - weight) + r2.b * weight);
-  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-}
-
-/* ============ App 适配：屏幕常亮 ============ */
-let wakeLock = null;
-async function requestWakeLock() {
-  if (isApp) {
-    try { plus.device.setWakelock(true); console.log('App原生屏幕常亮已开启'); } catch(e) { console.warn(e); }
-    return;
-  }
-  try {
-    if ('wakeLock' in navigator) { wakeLock = await navigator.wakeLock.request('screen'); console.log('Web屏幕常亮已开启'); }
-  } catch (err) { console.warn(`Web常亮请求失败: ${err.name}`); }
-}
-function releaseWakeLock() {
-  if (isApp) {
-    try { plus.device.setWakelock(false); console.log('App原生屏幕常亮已释放'); } catch(e) { console.warn(e); }
-    return;
-  }
-  if (wakeLock !== null) { wakeLock.release().then(() => { wakeLock = null; }); }
-}
-document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState === 'visible' && document.body.style.overflow === 'hidden') {
-    await requestWakeLock();
-  }
-});
-
-/* ============ App 适配：沉浸全屏与状态栏 ============ */
-function enterImmersive() {
-  requestWakeLock();
-  if (isApp) { plus.navigator.setFullscreen(true); } 
-  else {
-    const el = document.documentElement; 
-    if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
-  }
-}
-function exitImmersive() {
-  releaseWakeLock();
-  if (isApp) { plus.navigator.setFullscreen(false); } 
-  else {
-    if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-  }
-}
-
-/* =====================================================================
-   0.1 画中画 (Picture-in-Picture) 核心逻辑
-   ===================================================================== */
-let pipMode = 'none'; // 'none' | 'time' | 'pomo'
-const pipCanvas = $('#pipCanvas');
-const pipCtx = pipCanvas.getContext('2d');
-const pipVideo = $('#pipVideo');
-
-async function togglePip(mode) {
-  if (!document.pictureInPictureEnabled) {
-    toast('当前浏览器不支持画中画悬浮窗');
-    return;
-  }
-
-  if (document.pictureInPictureElement) {
-    if (pipMode === mode) {
-      await document.exitPictureInPicture();
-      return;
-    } else {
-      await document.exitPictureInPicture();
-    }
-  }
-
-  pipMode = mode;
-  renderPipFrame(); // 初始渲染
-
-  try {
-    // 1. 将 Canvas 转为视频流
-    const stream = pipCanvas.captureStream(1); // 1 fps 够用了，节省性能
-    pipVideo.srcObject = stream;
-    await pipVideo.play();
-    // 2. 触发画中画
-    await pipVideo.requestPictureInPicture();
-  } catch (err) {
-    console.error('画中画启动失败', err);
-    toast('无法开启悬浮窗，请确保使用最新版 Chrome/Safari');
-    pipMode = 'none';
-  }
-}
-
-// 监听画中画状态改变
-pipVideo.addEventListener('enterpictureinpicture', () => {
-  toast('已开启悬浮小窗 🪟');
-  requestWakeLock(); // 悬浮窗时尽量保持常亮
-});
-pipVideo.addEventListener('leavepictureinpicture', () => {
-  pipMode = 'none';
-  releaseWakeLock();
-});
-
-// 绘制画中画内容
-function renderPipFrame() {
-  if (pipMode === 'none') return;
-
-  const W = pipCanvas.width;
-  const H = pipCanvas.height;
-  
-  // 背景
-  pipCtx.fillStyle = '#1a1a1a';
-  pipCtx.fillRect(0, 0, W, H);
-
-  if (pipMode === 'time') {
-    // === 时间模式 ===
-    const now = new Date();
-    const timeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-    const secStr = pad2(now.getSeconds());
-    
-    pipCtx.textAlign = 'center';
-    pipCtx.textBaseline = 'middle';
-    
-    // 主时间
-    pipCtx.fillStyle = '#ffffff';
-    pipCtx.font = 'bold 120px sans-serif';
-    pipCtx.fillText(timeStr, W/2 - 20, H/2);
-    
-    // 秒
-    pipCtx.fillStyle = 'rgba(255,255,255,0.6)';
-    pipCtx.font = 'bold 50px sans-serif';
-    pipCtx.fillText(secStr, W/2 + 140, H/2 + 35);
-    
-  } else if (pipMode === 'pomo') {
-    // === 番茄钟模式 ===
-    const ms = timer.mode === 'countdown' ? Math.max(0, timer.totalMs - elapsed()) : elapsed();
-    const timeStr = fmtMS(ms);
-    const progress = timer.mode === 'countdown' ? Math.min(1, elapsed() / timer.totalMs) : 1;
-
-    pipCtx.textAlign = 'center';
-    pipCtx.textBaseline = 'middle';
-
-    // 字体颜色
-    pipCtx.fillStyle = timer.running ? '#60a5fa' : '#ffffff';
-    pipCtx.font = 'bold 100px sans-serif';
-    pipCtx.fillText(timeStr, W/2, H/2 - 10);
-
-    // 进度条
-    const barW = W * 0.7;
-    const barH = 12;
-    const barX = (W - barW) / 2;
-    const barY = H - 50;
-
-    pipCtx.fillStyle = 'rgba(255,255,255,0.2)';
-    pipCtx.fillRect(barX, barY, barW, barH);
-
-    pipCtx.fillStyle = '#60a5fa';
-    pipCtx.fillRect(barX, barY, barW * progress, barH);
-  }
-}
-
-// 绑定画中画按钮
-$('#btnPipTime').addEventListener('click', () => togglePip('time'));
-$('#btnPipPomo').addEventListener('click', () => togglePip('pomo'));
-
-
-/* ============ App 适配：原生文件保存备份 ============ */
+/* 导出与导入 */
 $('#btnBackup').addEventListener('click', () => {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key.startsWith('tt_')) { data[key] = localStorage.getItem(key); }
-  }
-  const jsonStr = JSON.stringify(data);
-  const fileName = `番茄钟备份_${dateStr(new Date())}.json`;
-
-  if (isApp) {
-    try {
-      plus.io.resolveLocalFileSystemURL('_downloads/', function(entry) {
-        entry.getFile(fileName, { create: true }, function(fileEntry) {
-          fileEntry.createWriter(function(writer) {
-            writer.write(jsonStr);
-            toast('备份文件已保存到手机文件管理');
-          });
-        });
-      });
-    } catch(e) {
-      plus.clipboard.setText(jsonStr);
-      toast('保存失败，已复制备份内容到剪贴板');
+    if (key.startsWith('tt_')) {
+      data[key] = localStorage.getItem(key);
     }
-  } else {
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = fileName;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast('备份文件已下载');
   }
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `番茄钟备份_${dateStr(new Date())}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast('备份文件已下载，请妥善保存');
 });
 
 $('#restoreInput').addEventListener('change', function(e) {
@@ -798,134 +530,6 @@ $('#restoreInput').addEventListener('change', function(e) {
   };
   reader.readAsText(file); this.value = '';
 });
-
-/* =====================================================================
-   0.5 主题配色系统
-   ===================================================================== */
-const PRESETS = [
-  { name: '默认蓝', primary: '#3b82f6', secondary: '#60a5fa', bg1: '#e9f1fd', bg2: '#f8fbff' },
-  { name: '柠檬舒芙蕾', primary: '#dca378', secondary: '#d3e086', bg1: '#ebeccc', bg2: '#fff0b3' },
-  { name: '蜜桃乳酪糕', primary: '#af7351', secondary: '#fdc0c5', bg1: '#d2eef2', bg2: '#feecaa' },
-  { name: '树莓荔枝卷', primary: '#f9879a', secondary: '#d9c7ef', bg1: '#cbf1f7', bg2: '#ffe48f' },
-  { name: '茉莉蜜豆奶', primary: '#da6483', secondary: '#dcc1e0', bg1: '#faf4aa', bg2: '#f7d68d' },
-  { name: '鲷鱼烧日落', primary: '#ea7878', secondary: '#ffc840', bg1: '#fff385', bg2: '#fcf0a7' },
-  { name: '莓酱芝士挞', primary: '#ffb6bd', secondary: '#afdcf1', bg1: '#ffeeb6', bg2: '#ffd7d5' },
-  { name: '雏菊冰糖梨', primary: '#63d6c5', secondary: '#9dc847', bg1: '#bbeadb', bg2: '#f9eea0' },
-  { name: '法式蜜桃派', primary: '#f28695', secondary: '#ffd0a9', bg1: '#fce7ae', bg2: '#ffc5bb' },
-  { name: '苹果酿酒', primary: '#893619', secondary: '#B8D87F', bg1: '#BEE0C0', bg2: '#ffffff' }
-];
-
-function getSavedTheme() { return store.get(K_THEME_COLOR, null); }
-
-function updateCustomThemeCSS() {
-  const theme = getSavedTheme();
-  const styleEl = $('#custom-theme-style');
-  if (!theme) { styleEl.textContent = ''; return; }
-  
-  const isDark = document.body.classList.contains('dark');
-  let p = theme.primary, s = theme.secondary, b1 = theme.bg1, b2 = theme.bg2;
-  
-  if (isDark) {
-    b1 = mixColors(theme.primary, '#070e18', 0.85);
-    b2 = mixColors(theme.secondary, '#0c1826', 0.9);
-    p = mixColors(theme.primary, '#ffffff', 0.25); 
-    s = mixColors(theme.secondary, '#ffffff', 0.25);
-  }
-  
-  styleEl.textContent = `
-    body, body[data-mode="time"], body[data-mode="pomo"], body[data-mode="sched"], body[data-mode="exam"] {
-      --accent: ${p} !important;
-      --accent2: ${s} !important;
-      --bg1: ${b1} !important;
-      --bg2: ${b2} !important;
-    }
-  `;
-}
-
-function applyThemeColor(theme, save = true) {
-  if (save) {
-    if (theme && theme.name === '恢复默认') store.remove(K_THEME_COLOR);
-    else store.set(K_THEME_COLOR, theme);
-  }
-  updateCustomThemeCSS();
-  if (document.body.dataset.mode === 'pomo') drawPie();
-  if (_lastAnalysisIds && $('#examAnalysisPanel').style.display !== 'none') {
-    requestAnimationFrame(() => runAnalysis(_lastAnalysisIds));
-  }
-}
-
-function openThemeModal() {
-  const current = getSavedTheme() || PRESETS[0];
-  
-  let presetHtml = PRESETS.map((p, i) => {
-    const isActive = current.primary === p.primary && current.bg1 === p.bg1;
-    return `
-      <div class="theme-card ${isActive ? 'active' : ''}" onclick="selectThemePreset(${i})">
-        <div class="theme-colors">
-          <div style="background:${p.primary}"></div>
-          <div style="background:${p.secondary}"></div>
-          <div style="background:${p.bg1}"></div>
-          <div style="background:${p.bg2}"></div>
-        </div>
-        <div class="theme-name">${p.name}</div>
-      </div>
-    `;
-  }).join('');
-
-  openModal(`
-    <h3>🎨 主题配色</h3>
-    <div class="theme-picker-grid">
-      <div class="theme-card ${!getSavedTheme() ? 'active' : ''}" onclick="applyThemeColor({name:'恢复默认'}, true); closeModal()">
-        <div class="theme-colors">
-          <div style="background:#3b82f6"></div>
-          <div style="background:#60a5fa"></div>
-          <div style="background:#e9f1fd"></div>
-          <div style="background:#f8fbff"></div>
-        </div>
-        <div class="theme-name">恢复默认</div>
-      </div>
-      ${presetHtml}
-    </div>
-
-    <div class="muted" style="margin-bottom:10px;">自定义配色（拖动颜色调整）：</div>
-    <div class="custom-theme-editor">
-      <label class="color-field">主色 <input type="color" id="cpPrimary" value="${current.primary}"></label>
-      <label class="color-field">辅色 <input type="color" id="cpSecondary" value="${current.secondary}"></label>
-      <label class="color-field">背景1 <input type="color" id="cpBg1" value="${current.bg1}"></label>
-      <label class="color-field">背景2 <input type="color" id="cpBg2" value="${current.bg2}"></label>
-    </div>
-
-    <div class="modal-actions">
-      <button class="primary" onclick="closeModal()">完成</button>
-    </div>
-  `, (box, close) => {
-    window.closeModal = close; 
-    const bindInput = () => {
-      const newTheme = {
-        name: '自定义',
-        primary: box.querySelector('#cpPrimary').value,
-        secondary: box.querySelector('#cpSecondary').value,
-        bg1: box.querySelector('#cpBg1').value,
-        bg2: box.querySelector('#cpBg2').value
-      };
-      applyThemeColor(newTheme, true);
-      box.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
-    };
-    box.querySelector('#cpPrimary').addEventListener('input', bindInput);
-    box.querySelector('#cpSecondary').addEventListener('input', bindInput);
-    box.querySelector('#cpBg1').addEventListener('input', bindInput);
-    box.querySelector('#cpBg2').addEventListener('input', bindInput);
-  });
-}
-
-window.selectThemePreset = function(index) {
-  applyThemeColor(PRESETS[index], true);
-  document.querySelectorAll('.theme-card').forEach((c, i) => {
-    c.classList.toggle('active', i === index + 1); 
-  });
-};
-
-$('#btnThemePreset').addEventListener('click', openThemeModal);
 
 /* =====================================================================
    1. 背景漂浮图 & 音频
@@ -971,58 +575,97 @@ function triggerAlarm() {
 }
 
 /* =====================================================================
-   2. 时间 & 翻页时钟
+   2. 时间 & 全屏时钟（保持原样大时钟）
    ===================================================================== */
 const WEEK_CN = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
-let lastFlipValues = { h1: -1, h2: -1, m1: -1, m2: -1, s1: -1, s2: -1 };
-function createFlipCard(val) { return `<div class="flip-card"><span class="num">${val}</span></div>`; }
-function tickClock() {
-  const now = new Date(); const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
-  $('#clockHM').textContent = `${pad2(h)}:${pad2(m)}`; $('#clockS').textContent = pad2(s);
-  $('#bigDate').textContent = `${now.getFullYear()} 年 ${now.getMonth()+1} 月 ${now.getDate()} 日 ${WEEK_CN[now.getDay()]}`;
-  
-  if (pipMode === 'time') renderPipFrame(); // 更新悬浮窗画面
 
-  if ($('#flipClockOverlay').classList.contains('active')) {
-    const groups = { h: $('#flipH'), m: $('#flipM'), s: $('#flipS') };
-    if (groups.h.innerHTML === '') {
-      groups.h.innerHTML = createFlipCard(pad2(h)[0]) + createFlipCard(pad2(h)[1]);
-      groups.m.innerHTML = createFlipCard(pad2(m)[0]) + createFlipCard(pad2(m)[1]);
-      groups.s.innerHTML = createFlipCard(pad2(s)[0]) + createFlipCard(pad2(s)[1]);
-      lastFlipValues = { h1: pad2(h)[0], h2: pad2(h)[1], m1: pad2(m)[0], m2: pad2(m)[1], s1: pad2(s)[0], s2: pad2(s)[1] };
-    } else {
-      const updateCard = (group, index, newVal, oldValKey) => {
-        if (lastFlipValues[oldValKey] !== newVal) {
-          const card = group.children[index]; card.querySelector('.num').textContent = newVal;
-          card.classList.remove('flip-anim'); void card.offsetWidth; card.classList.add('flip-anim');
-          lastFlipValues[oldValKey] = newVal;
-        }
-      };
-      updateCard(groups.h, 0, pad2(h)[0], 'h1'); updateCard(groups.h, 1, pad2(h)[1], 'h2');
-      updateCard(groups.m, 0, pad2(m)[0], 'm1'); updateCard(groups.m, 1, pad2(m)[1], 'm2');
-      updateCard(groups.s, 0, pad2(s)[0], 's1'); updateCard(groups.s, 1, pad2(s)[1], 's2');
-    }
-    $('#flipDate').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 ${WEEK_CN[now.getDay()]}`;
+function tickClock() {
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  $('#clockHM').textContent = `${pad2(h)}:${pad2(m)}`;
+  $('#clockS').textContent = pad2(s);
+  const dateText = `${now.getFullYear()} 年 ${now.getMonth()+1} 月 ${now.getDate()} 日 ${WEEK_CN[now.getDay()]}`;
+  $('#bigDate').textContent = dateText;
+  if ($('#fullClockOverlay').classList.contains('active')) {
+    $('#fcHM').textContent = `${pad2(h)}:${pad2(m)}`;
+    $('#fcS').textContent = pad2(s);
+    $('#fcDate').textContent = dateText;
   }
 }
-function toggleFlipClock() {
-  const overlay = $('#flipClockOverlay');
-  if (overlay.classList.contains('active')) { 
-    overlay.classList.remove('active'); 
-    document.body.style.overflow = ''; 
-    exitImmersive(); 
+
+function toggleFullClock() {
+  const overlay = $('#fullClockOverlay');
+  if (overlay.classList.contains('active')) {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } else {
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    tickClock();
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
   }
-  else { 
-    overlay.classList.add('active'); 
-    document.body.style.overflow = 'hidden'; 
-    enterImmersive(); 
-    $('#flipH').innerHTML = ''; 
-    tickClock(); 
+}
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) {
+    $('#fullClockOverlay').classList.remove('active');
+    document.body.style.overflow = '';
   }
+});
+
+/* =====================================================================
+   3. 模考时钟
+   ===================================================================== */
+const mockClock = { startSeconds: 9 * 3600, elapsedBase: 0, runStart: null, running: false };
+
+function loadMockClock() {
+  const s = store.get(K_MOCK, null);
+  if (s && typeof s === 'object') {
+    mockClock.startSeconds = Number(s.startSeconds) || 9 * 3600;
+    mockClock.elapsedBase = Number(s.elapsedBase) || 0;
+    mockClock.running = !!s.running;
+    mockClock.runStart = s.runStart || null;
+    if (mockClock.running && !mockClock.runStart) mockClock.runStart = Date.now();
+  }
+}
+function saveMockClock() {
+  store.set(K_MOCK, {
+    startSeconds: mockClock.startSeconds,
+    elapsedBase: mockClock.elapsedBase,
+    runStart: mockClock.runStart,
+    running: mockClock.running
+  });
+}
+function mockElapsedMs() {
+  return mockClock.elapsedBase + (mockClock.running ? Date.now() - mockClock.runStart : 0);
+}
+function renderMockClock() {
+  const disp = $('#mcDisplay'); if (!disp) return;
+  const totalSec = mockClock.startSeconds + Math.floor(mockElapsedMs() / 1000);
+  const daySec = ((totalSec % 86400) + 86400) % 86400; // 24 小时循环
+  const h = Math.floor(daySec / 3600), m = Math.floor((daySec % 3600) / 60), s = daySec % 60;
+  disp.textContent = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+  const btn = $('#mcStartBtn'); if (btn) btn.textContent = mockClock.running ? '暂停' : '开始';
+  const st = $('#mcStatus');
+  if (st) st.textContent = mockClock.running ? '计时中…' : (mockElapsedMs() > 0 ? '已暂停' : '未开始');
+}
+function setMockStartFromState() {
+  const s = mockClock.startSeconds;
+  $('#mcStartTime').value = `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor((s % 3600) / 60))}`;
+}
+function openMockClock() {
+  $('#mockClockOverlay').classList.add('active');
+  setMockStartFromState();
+  renderMockClock();
+}
+function closeMockClock() {
+  $('#mockClockOverlay').classList.remove('active');
 }
 
 /* =====================================================================
-   3. 番茄钟 & 全屏翻页
+   4. 番茄钟
    ===================================================================== */
 const timer = { mode: 'countdown', totalMs: 25 * 60 * 1000, elapsedBase: 0, runStart: null, running: false };
 function loadTimer() {
@@ -1031,9 +674,6 @@ function loadTimer() {
     timer.mode = s.mode === 'countup' ? 'countup' : 'countdown'; timer.totalMs = Number(s.totalMs) || 25 * 60 * 1000;
     timer.elapsedBase = Number(s.elapsedBase) || 0; timer.running = !!s.running; timer.runStart = s.runStart || null;
     if (timer.running && !timer.runStart) timer.runStart = Date.now();
-    if (timer.running && timer.runStart && (Date.now() - timer.runStart) > 6 * 3600 * 1000) {
-      timer.running = false; timer.runStart = null; timer.elapsedBase = 0;
-    }
   }
 }
 function saveTimer() { store.set(K_TIMER, { mode: timer.mode, totalMs: timer.totalMs, elapsedBase: timer.elapsedBase, runStart: timer.runStart, running: timer.running }); }
@@ -1044,83 +684,22 @@ function toggleTimer() {
   else { if (timer.mode === 'countdown' && timer.elapsedBase >= timer.totalMs) timer.elapsedBase = 0; timer.running = true; timer.runStart = Date.now(); }
   saveTimer(); updateStartBtn(); tickTimer();
 }
-function updateStartBtn() { 
-  const t = timer.running ? '暂停' : '开始';
-  $('#btnStartPause').textContent = t; 
-  $('#pomoFlipToggle').textContent = t;
-}
+function updateStartBtn() { const btn = $('#btnStartPause'); if (btn) btn.textContent = timer.running ? '暂停' : '开始'; }
 function tickTimer() {
   const disp = $('#timerDisplay'); if (!disp) return;
   const ms = timer.mode === 'countdown' ? Math.max(0, timer.totalMs - elapsed()) : elapsed();
   disp.textContent = fmtMS(ms);
-  
   if (timer.mode === 'countdown') $('#progressBar').style.width = Math.min(1, elapsed() / timer.totalMs) * 100 + '%';
   else $('#progressBar').style.width = '100%';
-  
   if (timer.running && timer.mode === 'countdown' && elapsed() >= timer.totalMs) onCountdownEnd();
-  
-  if (pipMode === 'pomo') renderPipFrame(); // 更新悬浮窗画面
-
-  if ($('#pomoFlipOverlay').classList.contains('active')) {
-    updatePomoFlipDisplay(ms);
-  }
 }
-
-let lastPomoFlipValues = { m1: -1, m2: -1, s1: -1, s2: -1 };
-function createPomoFlipCard(val) { return `<div class="pomo-flip-card"><span class="num">${val}</span></div>`; }
-function updatePomoFlipDisplay(ms) {
-  const totalSeconds = Math.max(0, Math.round(ms / 1000));
-  const m = Math.floor(totalSeconds / 60);
-  const s = totalSeconds % 60;
-  const mm = pad2(m), ss = pad2(s);
-
-  if ($('#pomoFlipM').innerHTML === '') {
-    $('#pomoFlipM').innerHTML = createPomoFlipCard(mm[0]) + createPomoFlipCard(mm[1]);
-    $('#pomoFlipS').innerHTML = createPomoFlipCard(ss[0]) + createPomoFlipCard(ss[1]);
-    lastPomoFlipValues = { m1: mm[0], m2: mm[1], s1: ss[0], s2: ss[1] };
-  } else {
-    const updateCard = (groupId, index, newVal, oldValKey) => {
-      if (lastPomoFlipValues[oldValKey] !== newVal) {
-        const card = $('#' + groupId).children[index];
-        card.querySelector('.num').textContent = newVal;
-        card.classList.remove('pomo-flip-anim'); void card.offsetWidth; card.classList.add('pomo-flip-anim');
-        lastPomoFlipValues[oldValKey] = newVal;
-      }
-    };
-    updateCard('pomoFlipM', 0, mm[0], 'm1'); updateCard('pomoFlipM', 1, mm[1], 'm2');
-    updateCard('pomoFlipS', 0, ss[0], 's1'); updateCard('pomoFlipS', 1, ss[1], 's2');
-  }
-}
-function togglePomoFullscreen() {
-  const overlay = $('#pomoFlipOverlay');
-  if (overlay.classList.contains('active')) {
-    overlay.classList.remove('active'); 
-    document.body.style.overflow = '';
-    exitImmersive();
-  } else {
-    overlay.classList.add('active'); 
-    document.body.style.overflow = 'hidden';
-    enterImmersive();
-    $('#pomoFlipM').innerHTML = ''; 
-    const lastPj = store.get(K_LASTPJ, '保持专注，享受当下');
-    $('#pomoFlipTask').textContent = lastPj ? `专注任务：${lastPj}` : '保持专注，享受当下';
-    tickTimer(); 
-  }
-}
-$('#btnPomoFullscreen').addEventListener('click', togglePomoFullscreen);
-$('#pomoFlipClose').addEventListener('click', togglePomoFullscreen);
-$('#pomoFlipToggle').addEventListener('click', toggleTimer);
-$('#pomoFlipReset').addEventListener('click', resetTimer);
-
 function onCountdownEnd() {
   const dur = timer.totalMs; timer.running = false; timer.runStart = null; timer.elapsedBase = timer.totalMs;
   saveTimer(); updateStartBtn(); tickTimer(); triggerAlarm(); openRecordModal(dur, resetTimer);
-  if ($('#pomoFlipOverlay').classList.contains('active')) togglePomoFullscreen();
 }
 function handleFinish() {
   const dur = elapsed(); if (dur < 1000) { toast('还没有开始计时哦～'); return; }
   timer.running = false; timer.runStart = null; saveTimer(); updateStartBtn(); tickTimer(); triggerAlarm(); openRecordModal(dur, resetTimer);
-  if ($('#pomoFlipOverlay').classList.contains('active')) togglePomoFullscreen();
 }
 function setTimerMode(mode) {
   timer.mode = mode; timer.running = false; timer.runStart = null; timer.elapsedBase = 0; saveTimer(); updateStartBtn();
@@ -1135,7 +714,7 @@ function applyMinutes() {
 }
 
 /* =====================================================================
-   4. 弹窗 & 基础记录表
+   5. 弹窗 & 基础记录表
    ===================================================================== */
 let _modalCloseHandler = null;
 function openModal(html, onMount) {
@@ -1147,7 +726,11 @@ function openModal(html, onMount) {
   root.querySelector('.modal-mask').addEventListener('click', e => { if (e.target.classList.contains('modal-mask')) close(); });
   if (onMount) onMount(box, close); return close;
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && _modalCloseHandler) _modalCloseHandler(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (_modalCloseHandler) { _modalCloseHandler(); return; }
+  if ($('#mockClockOverlay').classList.contains('active')) closeMockClock();
+});
 
 let records = store.get(K_REC, []); if (!Array.isArray(records)) records = []; records = records.filter(r => r && typeof r === 'object' && r.ts);
 function saveRecords() { store.set(K_REC, records); }
@@ -1204,32 +787,15 @@ function exportCSV() {
   if (!records.length) { toast('还没有记录可以导出'); return; }
   const rows = [['项目名称', '时长', '完成时间', '反馈']]; records.slice().sort((a, b) => a.ts - b.ts).forEach(r => { rows.push([r.name, fmtMS(r.durationMs), fmtDateTime(r.ts), r.feedback === 'pos' ? '正向 楽' : '负向 ▲']); });
   const csv = rows.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-  
-  if (isApp) {
-    try {
-      const fileName = `完成记录_${dateStr(new Date())}.csv`;
-      plus.io.resolveLocalFileSystemURL('_downloads/', function(entry) {
-        entry.getFile(fileName, { create: true }, function(fileEntry) {
-          fileEntry.createWriter(function(writer) {
-            writer.write('\ufeff' + csv);
-            toast('CSV已保存到手机文件管理');
-          });
-        });
-      });
-    } catch(e) {
-      plus.clipboard.setText(csv);
-      toast('保存失败，已复制CSV内容到剪贴板');
-    }
-  } else {
-    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `完成记录_${dateStr(new Date())}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 2000); toast('CSV 已导出');
-  }
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `完成记录_${dateStr(new Date())}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000); toast('CSV 已导出');
 }
 
 /* =====================================================================
-   5. 饼图
+   6. 饼图
    ===================================================================== */
+const PALETTE = ['#4f8cff', '#ff8a5c', '#3ecf8e', '#f7c948', '#a97bff', '#f56aa8', '#33c6d9'];
 function getLast7DaysData() {
   const now = Date.now(), from = now - 7 * 864e5; const map = new Map();
   records.forEach(r => { if (r.ts < from || r.ts > now) return; map.set(r.name, (map.get(r.name) || 0) + r.durationMs); });
@@ -1240,14 +806,9 @@ function drawPie() {
   const cv = $('#pieChart'); if (!cv) return; const dpr = Math.min(window.devicePixelRatio || 1, 2); const W = 260, H = 260;
   cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
   const legend = $('#pieLegend'); const data = getLast7DaysData(); const total = data.reduce((s, d) => s + d.ms, 0);
-  
-  const cPrimary = cssColor('--accent', '#4f8cff');
-  const cSecondary = cssColor('--accent2', '#ff8a5c');
-  const PALETTE = [cPrimary, cSecondary, '#3ecf8e', '#f7c948', '#a97bff', '#f56aa8', '#33c6d9'];
-
   if (!data.length || total <= 0) {
     ctx.beginPath(); ctx.arc(W/2, H/2, 105, 0, Math.PI * 2); ctx.lineWidth = 30; ctx.strokeStyle = 'rgba(140,160,190,.22)'; ctx.stroke();
-    ctx.fillStyle = cssColor('--muted', '#6d7b8e'); ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('近 7 天暂无记录', W/2, H/2);
+    ctx.fillStyle = 'rgba(140,160,190,.9)'; ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('近 7 天暂无记录', W/2, H/2);
     legend.innerHTML = '<div class="empty">开始一次专注，这里就会长出你的饼图啦 🍅</div>'; return;
   }
   const cx = W/2, cy = H/2, rOut = 108, rIn = 66;
@@ -1258,13 +819,13 @@ function drawPie() {
       const a1 = a0 + (d.ms / total) * Math.PI * 2; ctx.beginPath(); ctx.arc(cx, cy, rOut, a0, a1); ctx.arc(cx, cy, rIn, a1, a0, true); ctx.closePath(); ctx.fillStyle = PALETTE[i % PALETTE.length]; ctx.fill(); a0 = a1;
     });
   }
-  ctx.fillStyle = cssColor('--muted', '#6d7b8e'); ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('近 7 天', cx, cy - 13);
-  ctx.fillStyle = cssColor('--text', '#1b2432'); ctx.font = '800 17px sans-serif'; ctx.fillText(fmtMS(total), cx, cy + 11);
+  ctx.fillStyle = 'rgba(120,140,170,.95)'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('近 7 天', cx, cy - 13);
+  ctx.fillStyle = '#3b6ea8'; ctx.font = '800 17px sans-serif'; ctx.fillText(fmtMS(total), cx, cy + 11);
   legend.innerHTML = data.map((d, i) => { const pct = (d.ms / total * 100).toFixed(1); return `<div class="legend-item"><span class="legend-dot" style="background:${PALETTE[i % PALETTE.length]}"></span><span class="legend-name" title="${escAttr(d.name)}">${escHtml(d.name)}</span><span class="legend-val">${pct}% · ${fmtMS(d.ms)}</span></div>`; }).join('');
 }
 
 /* =====================================================================
-   6. 日程计划表 & 月历抽屉 & 照片打卡
+   7. 日程计划表 & 月历抽屉 & 照片打卡
    ===================================================================== */
 let schedData = store.get(K_SCHED, null);
 const TODAY_STR = dateStr(new Date());
@@ -1278,16 +839,7 @@ if (!schedData || !schedData.cols || !schedData.rows) {
   };
   store.set(K_SCHED, schedData);
 }
-
-function saveSched() {
-  try {
-    const str = JSON.stringify(schedData);
-    if (str.length > 4.2 * 1024 * 1024) { toast('数据接近存储上限，请清理部分照片后重试'); return; }
-    localStorage.setItem(K_SCHED, str);
-  } catch (e) {
-    console.error('保存日程失败', e); toast('存储已满，保存失败');
-  }
-}
+function saveSched() { store.set(K_SCHED, schedData); }
 
 function renderSched() {
   const head = $('#schedHead'); const body = $('#schedBody');
@@ -1297,9 +849,6 @@ function renderSched() {
     <th style="border-right:none; position:sticky; right:0; z-index:5; background:var(--card-solid);">操作</th></tr>`;
   body.innerHTML = schedData.rows.map(row => `
     <tr>${schedData.cols.map((col, idx) => {
-      if (col.id === 'c1') {
-        return `<td class="time-cell-td"><input type="text" value="${escAttr(row.cells[col.id] || '')}" data-row-id="${row.id}" data-col-id="${col.id}" class="cell-input" placeholder="08:00 / 08:00-09:30"><button class="time-pick-btn" data-row-id="${row.id}" title="快速选择时间">⏱</button></td>`;
-      }
       if (idx < 3) return `<td><input type="text" value="${escAttr(row.cells[col.id] || '')}" data-row-id="${row.id}" data-col-id="${col.id}" class="cell-input"></td>`;
       else { const state = row.cells[col.id] || 0; return `<td><div class="check-box ${state === 1 ? 'state-1' : state === 2 ? 'state-2' : ''}" data-row-id="${row.id}" data-col-id="${col.id}"></div></td>`; }
     }).join('')}
@@ -1323,9 +872,6 @@ $('#schedHead').addEventListener('click', e => {
   }
 });
 $('#schedBody').addEventListener('click', e => {
-  const pickBtn = e.target.closest('.time-pick-btn');
-  if (pickBtn) { openTimePicker(pickBtn.dataset.rowId); return; }
-
   const box = e.target.closest('.check-box');
   if (box) {
     const rowId = box.dataset.rowId; const colId = box.dataset.colId; const row = schedData.rows.find(r => r.id === rowId);
@@ -1336,193 +882,12 @@ $('#schedBody').addEventListener('click', e => {
 });
 $('#btnAddSchedRow').addEventListener('click', () => { const newRow = { id: uid(), cells: {} }; schedData.rows.push(newRow); saveSched(); renderSched(); });
 $('#btnAddSchedCol').addEventListener('click', () => {
-  const now = new Date(); const colDate = dateStr(now);
-  if (schedData.cols.some(c => c.date === colDate)) { toast('今天已有一列了'); return; }
-  const defaultName = `${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`;
-  const newCol = { id: 'col_' + colDate, name: defaultName, date: colDate, fixed: false };
-  schedData.cols.push(newCol); saveSched(); renderSched(); updateCalendarDots();
+  const now = new Date(); const defaultName = `${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`; const colDate = dateStr(now);
+  const newCol = { id: 'col_' + Date.now(), name: defaultName, date: colDate, fixed: false }; schedData.cols.push(newCol); saveSched(); renderSched(); updateCalendarDots();
 });
-$('#btnClearSched').addEventListener('click', () => {
-  if (!confirm('确定要清空整个表格并重置吗？')) return;
-  store.remove(K_SCHED); location.reload();
-});
+$('#btnClearSched').addEventListener('click', () => { if (!confirm('确定要清空整个表格并重置吗？')) return; store.removeItem(K_SCHED); location.reload(); });
 
-/* --- 时间选择弹窗 --- */
-function openTimePicker(rowId) {
-  const row = schedData.rows.find(r => r.id === rowId); if (!row) return;
-  const current = row.cells.c1 || '';
-  const parsed = parseTimeValue(current);
-  const now = new Date();
-  const nowTime = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-  const endH = (now.getHours() + 1) % 24;
-  const endTime = `${pad2(endH)}:${pad2(now.getMinutes())}`;
-
-  const isRange = parsed.mode === 'range';
-  const pointVal = parsed.point || nowTime;
-  const startVal = parsed.start || nowTime;
-  const endVal = parsed.end || endTime;
-
-  openModal(`
-    <h3>⏱ 选择时间</h3>
-    <div class="time-mode-tabs" id="tpModeTabs">
-      <button type="button" data-mode="point" class="${isRange ? '' : 'active'}">时间点</button>
-      <button type="button" data-mode="range" class="${isRange ? 'active' : ''}">时间段</button>
-    </div>
-    <div id="tpPointBox" style="display:${isRange ? 'none' : 'flex'};gap:10px;">
-      <label class="field" style="flex:1;margin-bottom:0;"><span>时间</span><input type="time" id="tpTime" value="${pointVal}"></label>
-    </div>
-    <div id="tpRangeBox" style="display:${isRange ? 'flex' : 'none'};gap:10px;">
-      <label class="field" style="flex:1;margin-bottom:0;"><span>开始</span><input type="time" id="tpStart" value="${startVal}"></label>
-      <label class="field" style="flex:1;margin-bottom:0;"><span>结束</span><input type="time" id="tpEnd" value="${endVal}"></label>
-    </div>
-    <div class="modal-actions">
-      <button class="ghost" id="tpClear">清空</button>
-      <button class="ghost" id="tpCancel">取消</button>
-      <button class="primary" id="tpSave">确定</button>
-    </div>
-  `, (box, close) => {
-    let mode = isRange ? 'range' : 'point';
-    const tabs = box.querySelector('#tpModeTabs');
-    const pointBox = box.querySelector('#tpPointBox');
-    const rangeBox = box.querySelector('#tpRangeBox');
-    const setMode = (m) => {
-      mode = m;
-      tabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-      pointBox.style.display = m === 'point' ? 'flex' : 'none';
-      rangeBox.style.display = m === 'range' ? 'flex' : 'none';
-    };
-    tabs.querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-
-    box.querySelector('#tpCancel').onclick = close;
-    box.querySelector('#tpClear').onclick = () => {
-      row.cells.c1 = ''; saveSched(); renderSched(); close(); toast('已清空时间');
-    };
-    box.querySelector('#tpSave').onclick = () => {
-      let timeStr = '';
-      if (mode === 'point') {
-        const t = box.querySelector('#tpTime').value;
-        if (!t) { toast('请选择时间'); return; }
-        timeStr = t;
-      } else {
-        const s = box.querySelector('#tpStart').value;
-        const e = box.querySelector('#tpEnd').value;
-        if (!s || !e) { toast('请选择开始和结束时间'); return; }
-        if (s >= e) { toast('结束时间需晚于开始时间'); return; }
-        timeStr = `${s}-${e}`;
-      }
-      row.cells.c1 = timeStr;
-      saveSched(); renderSched(); close(); toast('时间已更新 ⏱');
-    };
-  });
-}
-
-/* --- 录入日程弹窗 --- */
-function openAddSchedModal() {
-  const today = dateStr(new Date());
-  const now = new Date();
-  const nowTime = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-  const endH = (now.getHours() + 1) % 24;
-  const endTime = `${pad2(endH)}:${pad2(now.getMinutes())}`;
-
-  openModal(`
-    <h3>📝 添加日程</h3>
-    <p class="muted" style="margin-top:-4px;">填写完成后会自动汇总到日程计划表对应日期列中。</p>
-    <label class="field"><span>日期</span><input type="date" id="sdDate" value="${today}"></label>
-
-    <label class="field"><span>时间类型</span></label>
-    <div class="time-mode-tabs" id="sdModeTabs" style="margin-top:-6px;">
-      <button type="button" data-mode="point" class="active">时间点</button>
-      <button type="button" data-mode="range">时间段</button>
-    </div>
-
-    <div id="sdPointBox" style="display:flex;gap:10px;">
-      <label class="field" style="flex:1;margin-bottom:8px;"><span>时间</span><input type="time" id="sdTime" value="${nowTime}"></label>
-    </div>
-    <div id="sdRangeBox" style="display:none;gap:10px;">
-      <label class="field" style="flex:1;margin-bottom:8px;"><span>开始</span><input type="time" id="sdStart" value="${nowTime}"></label>
-      <label class="field" style="flex:1;margin-bottom:8px;"><span>结束</span><input type="time" id="sdEnd" value="${endTime}"></label>
-    </div>
-
-    <label class="field"><span>项目（简短主题）</span><input type="text" id="sdProject" placeholder="例如：行测 / 英语 / 晨读"></label>
-    <label class="field"><span>内容（详细安排）</span><input type="text" id="sdContent" placeholder="例如：资料分析 30 题 / 精听 BBC"></label>
-
-    <div class="radio-row" style="margin-top:4px;">
-      <label class="radio-chip" style="font-weight:600;"><input type="checkbox" id="sdMulti">连续添加（保存后不关闭）</label>
-    </div>
-    <div class="modal-actions">
-      <button class="ghost" id="sdCancel">取消</button>
-      <button class="primary" id="sdSave">保存到日程表</button>
-    </div>
-  `, (box, close) => {
-    let timeMode = 'point';
-    const tabs = box.querySelector('#sdModeTabs');
-    const pointBox = box.querySelector('#sdPointBox');
-    const rangeBox = box.querySelector('#sdRangeBox');
-    const setMode = (m) => {
-      timeMode = m;
-      tabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-      pointBox.style.display = m === 'point' ? 'flex' : 'none';
-      rangeBox.style.display = m === 'range' ? 'flex' : 'none';
-    };
-    tabs.querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-
-    const projectEl = box.querySelector('#sdProject');
-    setTimeout(() => projectEl.focus(), 80);
-    box.querySelector('#sdCancel').onclick = close;
-
-    box.querySelector('#sdSave').onclick = () => {
-      const date = box.querySelector('#sdDate').value;
-      const project = projectEl.value.trim();
-      const content = box.querySelector('#sdContent').value.trim();
-      const multi = box.querySelector('#sdMulti').checked;
-      if (!date) { toast('请选择日期'); return; }
-
-      let timeStr = '';
-      if (timeMode === 'point') {
-        const t = box.querySelector('#sdTime').value;
-        if (!t) { toast('请选择时间'); return; }
-        timeStr = t;
-      } else {
-        const s = box.querySelector('#sdStart').value;
-        const e = box.querySelector('#sdEnd').value;
-        if (!s || !e) { toast('请选择开始和结束时间'); return; }
-        if (s >= e) { toast('结束时间需晚于开始时间'); return; }
-        timeStr = `${s}-${e}`;
-      }
-      if (!project && !content) { toast('项目或内容至少填一项'); return; }
-
-      let dateCol = schedData.cols.find(c => c.date === date);
-      if (!dateCol) {
-        const parts = date.split('-');
-        dateCol = { id: 'col_' + date, name: `${parts[1]}-${parts[2]}`, date: date, fixed: false };
-        schedData.cols.push(dateCol);
-        const fixedCols = schedData.cols.filter(c => !c.date);
-        const dateCols = schedData.cols.filter(c => c.date).sort((a, b) => a.date.localeCompare(b.date));
-        schedData.cols = [...fixedCols, ...dateCols];
-      }
-
-      const newRow = { id: uid(), cells: {} };
-      newRow.cells['c1'] = timeStr;
-      newRow.cells['c2'] = project;
-      newRow.cells['c3'] = content;
-      newRow.cells[dateCol.id] = 0;
-      schedData.rows.push(newRow);
-
-      clearTimeout(schedSaveTimer);
-      saveSched(); renderSched(); updateCalendarDots();
-
-      toast(`已添加到 ${date} 的日程 ✨`);
-      if (multi) {
-        projectEl.value = '';
-        box.querySelector('#sdContent').value = '';
-        setTimeout(() => projectEl.focus(), 40);
-      } else { close(); }
-    };
-  });
-}
-$('#btnAddSched').addEventListener('click', openAddSchedModal);
-
-/* --- 月历视图 --- */
+/* --- 月历视图（放在抽屉里） --- */
 let currentCalYear = new Date().getFullYear(); let currentCalMonth = new Date().getMonth();
 function renderCalendar() {
   const grid = $('#calGrid'); const title = $('#calTitle'); title.textContent = `${currentCalYear}年${currentCalMonth + 1}月`;
@@ -1552,10 +917,11 @@ function updateCalendarDots() {
   });
 }
 $('#btnSticky').addEventListener('click', () => {
-  $('#drawer').classList.add('open'); renderCalendar();
+  $('#drawer').classList.add('open'); $('#drawer').style.transform = 'translateX(0)';
+  renderCalendar();
 });
 $('#btnCloseDrawer').addEventListener('click', () => {
-  $('#drawer').classList.remove('open');
+  $('#drawer').classList.remove('open'); $('#drawer').style.transform = 'translateX(102%)';
 });
 $('#calPrevBtn').addEventListener('click', () => { currentCalMonth--; if (currentCalMonth < 0) { currentCalMonth = 11; currentCalYear--; } renderCalendar(); });
 $('#calNextBtn').addEventListener('click', () => { currentCalMonth++; if (currentCalMonth > 11) { currentCalMonth = 0; currentCalYear++; } renderCalendar(); });
@@ -1572,17 +938,16 @@ function openDailyPlan(date) {
   const listDiv = $('#dailyPlanList');
   if (!dateCol) { listDiv.innerHTML = '<div class="empty">当日暂无计划，请点击下方添加任务。</div>'; }
   else {
-    const tasks = schedData.rows.filter(r => r.cells[dateCol.id] !== undefined);
+    const tasks = schedData.rows.filter(r => r.cells[dateCol.id] !== undefined || r.cells.c2);
     if (!tasks.length) listDiv.innerHTML = '<div class="empty">当日暂无计划。</div>';
     else {
       listDiv.innerHTML = tasks.map((row, idx) => {
         const photoKey = `photo_${date}`; const photoData = row.cells[photoKey] || '';
         const state = row.cells[dateCol.id] || 0;
-        const timeDisplay = String(row.cells.c1 || '').replace(/-/g, ' - ');
         return `<div class="plan-item">
           <div style="width:24px; height:24px; border-radius:6px; background:${state===1?'#22c55e':state===2?'#ef4444':'transparent'}; border:2px solid ${state===1?'#22c55e':state===2?'#ef4444':'var(--card-border)'}; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold;">${state===1?'✓':state===2?'✗':''}</div>
           <div class="plan-info">
-            <span class="plan-time">${escHtml(timeDisplay)}</span>
+            <span class="plan-time">${escHtml(row.cells.c1 || '')}</span>
             <span class="plan-title">${escHtml(row.cells.c2 || '')}</span>
             <span class="plan-desc">${escHtml(row.cells.c3 || '')}</span>
           </div>
@@ -1598,18 +963,8 @@ function openDailyPlan(date) {
 $('#btnCloseDaily').addEventListener('click', () => $('#dailyPlanOverlay').classList.remove('active'));
 $('#btnAddDailyTask').addEventListener('click', () => {
   let dateCol = schedData.cols.find(c => c.date === currentDailyDate);
-  if (!dateCol) {
-    const parts = currentDailyDate.split('-');
-    dateCol = { id: 'col_' + currentDailyDate, name: `${parts[1]}-${parts[2]}`, date: currentDailyDate, fixed: false };
-    schedData.cols.push(dateCol);
-    const fixedCols = schedData.cols.filter(c => !c.date);
-    const dateCols = schedData.cols.filter(c => c.date).sort((a, b) => a.date.localeCompare(b.date));
-    schedData.cols = [...fixedCols, ...dateCols];
-  }
-  const newRow = { id: uid(), cells: { [dateCol.id]: 0 } };
-  schedData.rows.push(newRow);
-  saveSched(); renderSched(); updateCalendarDots();
-  openDailyPlan(currentDailyDate);
+  if (!dateCol) { dateCol = { id: 'col_' + Date.now(), name: currentDailyDate.slice(5), date: currentDailyDate, fixed: false }; schedData.cols.push(dateCol); }
+  const newRow = { id: uid(), cells: { [dateCol.id]: 0 } }; schedData.rows.push(newRow); saveSched(); renderSched(); openDailyPlan(currentDailyDate);
 });
 
 let currentPhotoRowId = null;
@@ -1634,12 +989,11 @@ $('#photoInput').addEventListener('change', function(e) {
 });
 
 /* =====================================================================
-   7. 行测成绩统计与数据分析
+   8. 行测成绩统计与数据分析
    ===================================================================== */
 const MODULES = ['政治理论', '常识判断', '言语理解', '数量关系', '推理判断', '资料分析'];
 const MODULE_KEYS = ['t1', 't2', 't3', 't4', 't5', 't6'];
 let examData = store.get(K_EXAM, []);
-let _lastAnalysisIds = null;
 function saveExam() { store.set(K_EXAM, examData); }
 
 function renderExamTable() {
@@ -1732,7 +1086,7 @@ window.openExamModal = function(id) {
 };
 
 $('#btnAddExamRow').addEventListener('click', () => openExamModal(null));
-$('#btnClearExam').addEventListener('click', () => { if (!confirm('确定清空所有成绩记录吗？')) return; examData = []; saveExam(); renderExamTable(); $('#examAnalysisPanel').style.display = 'none'; _lastAnalysisIds = null; });
+$('#btnClearExam').addEventListener('click', () => { if (!confirm('确定清空所有成绩记录吗？')) return; examData = []; saveExam(); renderExamTable(); $('#examAnalysisPanel').style.display = 'none'; });
 
 /* --- 数据分析 --- */
 $('#btnAnalyzeExam').addEventListener('click', () => {
@@ -1755,7 +1109,6 @@ $('#btnAnalyzeExam').addEventListener('click', () => {
 });
 
 function runAnalysis(ids) {
-  _lastAnalysisIds = ids.slice();
   const selected = examData.filter(r => ids.includes(r.id)).sort((a,b) => a.year.localeCompare(b.year) || a.paper.localeCompare(b.paper));
   const panel = $('#examAnalysisPanel'); panel.style.display = 'block';
 
@@ -1811,18 +1164,11 @@ function drawExamChart(labels, scores) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = cv.parentElement.getBoundingClientRect();
   cv.width = rect.width * dpr; cv.height = rect.height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.scale(dpr, dpr);
   const W = rect.width, H = rect.height;
   ctx.clearRect(0, 0, W, H);
 
   if (!scores.length) return;
-
-  const C = {
-    muted: cssColor('--muted', '#6d7b8e'),
-    accent: cssColor('--accent', '#8b5cf6'),
-    text: cssColor('--text', '#1b2432'),
-    card: cssColor('--card-solid', '#ffffff')
-  };
 
   const padding = { top: 20, right: 20, bottom: 40, left: 40 };
   const chartW = W - padding.left - padding.right;
@@ -1835,14 +1181,14 @@ function drawExamChart(labels, scores) {
   for (let i = 0; i <= 4; i++) {
     const y = padding.top + chartH - (i * chartH / 4);
     ctx.beginPath(); ctx.moveTo(padding.left, y); ctx.lineTo(W - padding.right, y); ctx.stroke();
-    ctx.fillStyle = C.muted; ctx.font = '12px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'var(--muted)'; ctx.font = '12px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillText(Math.round(i * maxScore / 4), padding.left - 8, y);
   }
 
   const stepX = chartW / Math.max(1, scores.length - 1);
   const points = scores.map((s, i) => ({ x: padding.left + i * stepX, y: padding.top + chartH - s * yScale }));
 
-  ctx.beginPath(); ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.strokeStyle = 'var(--accent)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
   points.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
   ctx.stroke();
 
@@ -1854,27 +1200,18 @@ function drawExamChart(labels, scores) {
   ctx.fillStyle = grad; ctx.fill();
 
   points.forEach((p, i) => {
-    ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = C.muted; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fillStyle = 'var(--card-solid)'; ctx.fill(); ctx.strokeStyle = 'var(--accent)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = 'var(--muted)'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillText(labels[i], p.x, padding.top + chartH + 10);
-    ctx.fillStyle = C.text; ctx.font = 'bold 12px sans-serif'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = 'var(--text)'; ctx.font = 'bold 12px sans-serif'; ctx.textBaseline = 'bottom';
     ctx.fillText(scores[i], p.x, p.y - 8);
   });
 }
 
 /* =====================================================================
-   8. 全局初始化 & 绑定
+   9. 全局初始化 & 绑定
    ===================================================================== */
-function applyTheme(dark) {
-  document.body.classList.toggle('dark', dark);
-  $('#themeIcon').textContent = dark ? '☀️' : '🌙';
-  store.set(K_THEME, dark);
-  updateCustomThemeCSS();
-  if (document.body.dataset.mode === 'pomo') drawPie();
-  if (_lastAnalysisIds && $('#examAnalysisPanel').style.display !== 'none') {
-    requestAnimationFrame(() => runAnalysis(_lastAnalysisIds));
-  }
-}
+function applyTheme(dark) { document.body.classList.toggle('dark', dark); $('#themeIcon').textContent = dark ? '☀️' : '🌙'; store.set(K_THEME, dark); }
 function switchMode(mode) {
   if (!['time', 'pomo', 'sched', 'exam'].includes(mode)) mode = 'time';
   document.body.dataset.mode = mode;
@@ -1886,11 +1223,6 @@ function switchMode(mode) {
   if (mode === 'exam') renderExamTable();
 }
 function toggleFullscreen() {
-  if (isApp) {
-    if (plus.navigator.isFullscreen()) plus.navigator.setFullscreen(false);
-    else plus.navigator.setFullscreen(true);
-    return;
-  }
   const doc = window.document; const el = doc.documentElement;
   if (!doc.fullscreenElement && !doc.webkitFullscreenElement) { if (el.requestFullscreen) el.requestFullscreen().catch(()=>{}); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); }
   else { if (doc.exitFullscreen) doc.exitFullscreen().catch(()=>{}); else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen(); }
@@ -1900,8 +1232,41 @@ function bindEvents() {
   $$('.tabs button').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
   $('#btnTheme').addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
   $('#btnFullscreen').addEventListener('click', toggleFullscreen);
-  $('#btnFlipMode').addEventListener('click', toggleFlipClock); $('#flipCloseBtn').addEventListener('click', toggleFlipClock);
 
+  /* 全屏时钟 */
+  $('#btnFullClock').addEventListener('click', toggleFullClock);
+  $('#fcClose').addEventListener('click', toggleFullClock);
+
+  /* 模考时钟 */
+  $('#btnMockClock').addEventListener('click', openMockClock);
+  $('#mcCloseBtn').addEventListener('click', closeMockClock);
+  $('#mcStartBtn').addEventListener('click', () => {
+    if (mockClock.running) {
+      mockClock.elapsedBase = mockElapsedMs();
+      mockClock.running = false;
+      mockClock.runStart = null;
+    } else {
+      mockClock.runStart = Date.now();
+      mockClock.running = true;
+    }
+    saveMockClock(); renderMockClock();
+  });
+  $('#mcResetBtn').addEventListener('click', () => {
+    mockClock.running = false; mockClock.runStart = null; mockClock.elapsedBase = 0;
+    saveMockClock(); renderMockClock();
+    toast('模考时钟已重置');
+  });
+  $('#mcStartTime').addEventListener('input', () => {
+    const v = $('#mcStartTime').value;
+    const m = /^(\d{1,2}):(\d{2})/.exec(v || '');
+    if (!m) return;
+    const h = Math.min(23, +m[1]), mm = Math.min(59, +m[2]);
+    mockClock.startSeconds = h * 3600 + mm * 60;
+    mockClock.running = false; mockClock.runStart = null; mockClock.elapsedBase = 0;
+    saveMockClock(); renderMockClock();
+  });
+
+  /* 番茄钟 */
   $('#segCountdown').addEventListener('click', () => setTimerMode('countdown'));
   $('#segCountup').addEventListener('click', () => setTimerMode('countup'));
   $('#btnStartPause').addEventListener('click', toggleTimer); $('#btnReset').addEventListener('click', resetTimer); $('#btnFinish').addEventListener('click', handleFinish);
@@ -1914,23 +1279,14 @@ function bindEvents() {
     if (e.target.isContentEditable || $('#modalRoot').classList.contains('show')) return;
     e.preventDefault(); toggleTimer();
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickClock(); tickTimer(); if (document.body.dataset.mode === 'pomo') drawPie(); } });
-  window.addEventListener('resize', () => {
-    if (document.body.dataset.mode === 'pomo') drawPie();
-    if (_lastAnalysisIds && $('#examAnalysisPanel').style.display !== 'none') {
-      const cv = $('#examChart'); if (cv) {
-        const r = cv.parentElement.getBoundingClientRect();
-        if (r.width > 0) runAnalysis(_lastAnalysisIds);
-      }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      tickClock(); tickTimer();
+      if (document.body.dataset.mode === 'pomo') drawPie();
+      if ($('#mockClockOverlay').classList.contains('active')) renderMockClock();
     }
   });
-  window.addEventListener('beforeunload', () => {
-    clearTimeout(schedSaveTimer);
-    try {
-      const str = JSON.stringify(schedData);
-      if (str.length <= 4.2 * 1024 * 1024) localStorage.setItem(K_SCHED, str);
-    } catch (e) { console.error(e); }
-  });
+  window.addEventListener('resize', () => { if (document.body.dataset.mode === 'pomo') drawPie(); });
 }
 
 function init() {
@@ -1938,18 +1294,13 @@ function init() {
   loadTimer(); updateStartBtn(); tickTimer();
   const mins = Math.round(timer.totalMs / 60000); const setEl = $('#setMinutes'); if (setEl) setEl.value = mins > 0 ? mins : 25;
   setTimerMode(timer.mode);
+  loadMockClock();
   tickClock(); renderRecords(); drawPie(); renderSched(); renderExamTable();
   switchMode(store.get(K_MODE, 'time'));
   bindEvents();
-  setInterval(tickClock, 1000); setInterval(tickTimer, 100);
-  
-  if (isApp) {
-    plus.key.addEventListener('backbutton', function(){
-      if ($('#flipClockOverlay').classList.contains('active')) { toggleFlipClock(); return; }
-      if ($('#pomoFlipOverlay').classList.contains('active')) { togglePomoFullscreen(); return; }
-      plus.runtime.quit();
-    });
-  }
+  setInterval(tickClock, 1000);
+  setInterval(tickTimer, 100);
+  setInterval(() => { if ($('#mockClockOverlay').classList.contains('active')) renderMockClock(); }, 200);
 }
 document.addEventListener('DOMContentLoaded', init);
 </script>
